@@ -94,10 +94,23 @@
     const first = !el.classList.contains("open");
     el.classList.add("open"); el.classList.remove("today");
     opened.add(d); save([...opened]); updateHint();
-    setTimeout(() => show(d, {
+    const reveal = () => show(d, {
       caption: s.title || `Jour ${d}`, message: s.message, image: s.image, link: s.link,
       color: el.style.getPropertyValue("--c"),
-    }), first ? 750 : 0);
+    });
+    setTimeout(() => (s.game && window.GAMES?.[s.game.type] ? openGame(d, s.game, reveal) : reveal()), first ? 750 : 0);
+  }
+
+  // Mini-jeux
+  const game = document.getElementById("game");
+  game.querySelector(".game-close").onclick = () => game.close();
+  function openGame(d, cfg, reveal) {
+    game.querySelector(".game-day").textContent = `${d} décembre`;
+    game.querySelector(".game-title").textContent = cfg.name || "Jeu";
+    const zone = game.querySelector(".game-zone");
+    zone.className = "game-zone";
+    game.showModal();
+    window.GAMES[cfg.type](zone, cfg, () => { game.close(); reveal(); }, `advent-game-${d}`);
   }
 
   // Neige

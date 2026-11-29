@@ -8,7 +8,24 @@ window.OPEN_HOUR = 8;
 // ✏️ Personnalise ici le contenu de chaque fenêtre.
 // Champs possibles : title, message, image (URL ou chemin vers un fichier du dossier), link.
 window.SURPRISES = {
-  1:  { title: "Jour 1", message: "Le début de l'aventure… Je t'aime ❤️" },
+  1: {
+    title: "Grille complète !",
+    message: "Tu connais notre histoire par cœur… Je t'aime ❤️",
+    // Mots croisés : row/col = case de départ (0 = première ligne/colonne), dir = "A" (horizontal) ou "D" (vertical)
+    game: {
+      type: "crossword",
+      name: "Mots croisés",
+      words: [
+        { answer: "HONGKONG", clue: "Notre parfum de port", row: 1, col: 0, dir: "A" },
+        { answer: "BOLOBOLO", clue: "Table qui se répète", row: 0, col: 1, dir: "D" },
+        { answer: "BIBICHE", clue: "Ma douce, au petit nom", row: 4, col: 1, dir: "A" },
+        { answer: "CHAPANDA", clue: "Félin noir et blanc", row: 3, col: 6, dir: "D" },
+        { answer: "LFI", clue: "Mes trois bêtes noires", row: 6, col: 1, dir: "A" },
+        { answer: "HELENE", clue: "Elle m'a fait naître", row: 8, col: 2, dir: "A" },
+        { answer: "HOKA", clue: "Dix bornes à leurs pieds", row: 10, col: 3, dir: "A" },
+      ],
+    },
+  },
   2:  { title: "Jour 2", message: "Écris ton message ici." },
   3:  { title: "Jour 3", message: "Écris ton message ici." },
   4:  { title: "Jour 4", message: "Écris ton message ici." },

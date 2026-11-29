@@ -304,3 +304,45 @@ dialog[open] .note { animation: rise .5s .15s both ease-out; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Mini-jeux ---------- */
+dialog.game {
+  width: min(100vw, 560px); max-width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0 auto;
+  background: #fffaf3; color: var(--ink); overflow-y: auto;
+  padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px));
+}
+@media (min-width: 600px) { dialog.game { height: auto; max-height: 92vh; margin: auto; border-radius: 20px; } }
+.game-head { display: flex; align-items: center; gap: 12px; padding: 16px 0 12px; position: sticky; top: 0; background: #fffaf3; z-index: 2; }
+.game-day { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--pink); }
+.game-title { flex: 1; margin: 0; font-family: var(--display); font-weight: 400; font-size: 26px; }
+.game-close { border: 0; background: none; font-size: 30px; line-height: 1; cursor: pointer; color: var(--ink); }
+
+.cw-clue {
+  min-height: 44px; padding: 10px 14px; border-radius: 12px; margin-bottom: 14px;
+  background: var(--sky-2); color: #fff; font-weight: 600;
+}
+.cw-clue b { color: var(--light); margin-right: 6px; }
+.cw-grid {
+  display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 3px;
+  width: min(100%, calc(var(--cols) * 52px)); margin: 0 auto;
+}
+.cw-cell { position: relative; aspect-ratio: 1; background: #fff; border-radius: 6px; box-shadow: inset 0 0 0 2px #d9cfe8; transition: background .2s; }
+.cw-empty { background: transparent; box-shadow: none; }
+.cw-num { position: absolute; top: 2px; left: 4px; font-size: 9px; font-weight: 700; color: #7a6a95; pointer-events: none; }
+.cw-cell input {
+  all: unset; width: 100%; height: 100%; text-align: center; caret-color: transparent;
+  font-family: var(--display); font-size: clamp(16px, 5vw, 24px); color: var(--ink); text-transform: uppercase;
+}
+.cw-hl { background: #efe6ff; }
+.cw-cur { background: #ffe3ef; box-shadow: inset 0 0 0 2px var(--pink); }
+.cw-good { background: #dff5e8; box-shadow: inset 0 0 0 2px var(--green); }
+.cw-won .cw-cell:not(.cw-empty) { animation: win .6s ease both; }
+@keyframes win { 50% { transform: scale(1.12); } }
+.cw-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.cw-lists h3 { margin: 0 0 6px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--purple); }
+.cw-lists ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 14px; line-height: 1.35; }
+.cw-lists li { cursor: pointer; border-radius: 6px; padding: 2px 4px; }
+.cw-lists li em { color: #8a7fa0; font-style: normal; font-size: 12px; }
+.cw-active { background: #efe6ff; }
+.cw-ok span { text-decoration: line-through; color: var(--green); }
+@media (max-width: 420px) { .cw-lists { grid-template-columns: 1fr; } }
