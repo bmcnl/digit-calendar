@@ -11,7 +11,28 @@
 <body>
   <canvas id="snow"></canvas>
 
-  <main class="scene">
+  <section id="gate" class="gate">
+    <div class="gate-card">
+      <h1>Maison des surprises</h1>
+      <div id="countdown-box">
+        <p>La maison ouvre ses portes dans</p>
+        <div class="countdown">
+          <div><b id="cd-d">0</b><span>jours</span></div>
+          <div><b id="cd-h">0</b><span>heures</span></div>
+          <div><b id="cd-m">0</b><span>min</span></div>
+          <div><b id="cd-s">0</b><span>sec</span></div>
+        </div>
+      </div>
+      <form id="pw-form" hidden>
+        <p>Entre le mot de passe pour entrer 🔑</p>
+        <input id="pw" type="password" autocomplete="current-password" placeholder="Mot de passe" required>
+        <button type="submit">Entrer</button>
+        <p class="pw-err" hidden>Mauvais mot de passe 🙈</p>
+      </form>
+    </div>
+  </section>
+
+  <main class="scene" id="scene" hidden>
     <div class="house">
       <div class="roof">
         <div class="gable"><span class="gable-win"></span></div>
@@ -40,6 +61,6 @@
   </dialog>
 
   <script src="surprises.js"></script>
-  <script src="app.js"></script>
+  <script src="gate.js"></script>
 </body>
 </html>

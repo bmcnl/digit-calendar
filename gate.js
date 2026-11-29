@@ -1,0 +1,61 @@
+(() => {
+  const TEST = new URLSearchParams(location.search).has("test");
+  const H = window.OPEN_HOUR ?? 8;
+  const now = new Date();
+  // Prochain 1er décembre à 8h (ou celui de cette année si on est déjà en décembre)
+  const year = now.getMonth() === 11 ? now.getFullYear() : now.getFullYear();
+  const target = new Date(year, 11, 1, H, 0, 0);
+  const KEY = "advent-unlocked";
+  const gate = document.getElementById("gate");
+  const form = document.getElementById("pw-form");
+  const box = document.getElementById("countdown-box");
+
+  const enter = () => {
+    gate.hidden = true;
+    document.getElementById("scene").hidden = false;
+    const s = document.createElement("script"); s.src = "app.js"; document.body.appendChild(s);
+  };
+
+  let ok = false; try { ok = localStorage.getItem(KEY) === window.PASSWORD_SHA256; } catch {}
+  if (ok && (TEST || Date.now() >= target)) return enter();
+
+  const pad = (n) => String(n).padStart(2, "0");
+  function tick() {
+    const ms = target - Date.now();
+    if (TEST || ms <= 0) { box.hidden = true; form.hidden = false; return; }
+    const t = Math.floor(ms / 1000);
+    document.getElementById("cd-d").textContent = Math.floor(t / 86400);
+    document.getElementById("cd-h").textContent = pad(Math.floor(t / 3600) % 24);
+    document.getElementById("cd-m").textContent = pad(Math.floor(t / 60) % 60);
+    document.getElementById("cd-s").textContent = pad(t % 60);
+    setTimeout(tick, 1000);
+  }
+  tick();
+
+  async function sha256(str) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const h = await sha256(document.getElementById("pw").value.trim());
+    if (h === window.PASSWORD_SHA256) {
+      try { localStorage.setItem(KEY, h); } catch {}
+      enter();
+    } else {
+      form.querySelector(".pw-err").hidden = false;
+      form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+    }
+  });
+
+  // Neige pendant l'attente
+  const c = document.getElementById("snow"), ctx = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const fl = Array.from({ length: 80 }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 2 + .6 }));
+  (function loop() {
+    if (gate.hidden) return;
+    ctx.clearRect(0, 0, c.width, c.height); ctx.fillStyle = "rgba(255,255,255,.85)";
+    for (const f of fl) { f.y = (f.y + .5) % c.height; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill(); }
+    requestAnimationFrame(loop);
+  })();
+})();

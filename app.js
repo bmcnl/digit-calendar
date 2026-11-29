@@ -3,7 +3,9 @@
   const TEST = new URLSearchParams(location.search).has("test");
   const now = new Date();
   const isDecember = now.getMonth() === 11;
-  const todayNum = isDecember ? now.getDate() : 0;
+  const H = window.OPEN_HOUR ?? 8;
+  // Avant l'heure d'ouverture, la fenêtre du jour reste fermée
+  const todayNum = isDecember ? now.getDate() - (now.getHours() < H ? 1 : 0) : 0;
   const unlocked = (d) => TEST || (isDecember && d <= todayNum);
 
   const KEY = "advent-opened";
