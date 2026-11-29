@@ -25,6 +25,19 @@
   const surprise = (d) => (window.SURPRISES || {})[d] || {};
   const hasGame = (d) => { const g = surprise(d).game; return !!(g && window.GAMES?.[g.type]); };
 
+  // Overdrive : la fenêtre ouverte grandit jusqu'à devenir la lettre ou la pièce du jeu (View Transitions).
+  // shortcut: sans View Transitions (Firefox ancien), on garde l'ouverture simple sans zoom.
+  const canVT = !reduced && typeof document.startViewTransition === "function";
+  const root = document.documentElement;
+  const frameOf = (el) => el?.querySelector(".win-frame");
+  function morph(from, to, update) {
+    if (!canVT || !from || !to) return update();
+    root.classList.add("vt");
+    from.style.viewTransitionName = "zoom";
+    const vt = document.startViewTransition(() => { from.style.viewTransitionName = ""; to.style.viewTransitionName = "zoom"; update(); });
+    vt.finished.catch(() => {}).finally(() => { to.style.viewTransitionName = ""; root.classList.remove("vt"); });
+  }
+
   // ---------- Décor : scènes, toit, guirlande ----------
   document.querySelectorAll("[data-scene]").forEach((el) => { el.innerHTML = S[el.dataset.scene] || ""; });
   const dormers = ["cat", "candles", "couple", "cocoa", "tree"];
@@ -96,10 +109,15 @@
 
   // ---------- La lettre du jour ----------
   const modal = document.getElementById("modal");
-  modal.querySelector(".close").onclick = () => modal.close();
-  modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+  const game = document.getElementById("game");
+  const panelOf = (dlg) => (dlg === game ? game : modal.querySelector(".letter"));
+  const closeDlg = (dlg) => morph(panelOf(dlg), frameOf(dlg._win), () => dlg.close());
+  modal.querySelector(".close").onclick = () => closeDlg(modal);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeDlg(modal); });
+  [modal, game].forEach((dlg) => dlg.addEventListener("cancel", (e) => { e.preventDefault(); closeDlg(dlg); }));
 
-  function show(d, { caption, message = "", image, link, replay }) {
+  function show(d, { caption, message = "", image, link, replay }, el) {
+    pending = Math.max(0, pending - 1);
     modal.querySelector(".stamp-day").textContent = d;
     const fig = modal.querySelector(".letter-photo");
     fig.hidden = !image;
@@ -111,29 +129,33 @@
     a.hidden = !link; if (link) a.href = link;
     const rp = modal.querySelector(".replay");
     rp.hidden = !replay; rp.onclick = replay ? () => { modal.close(); replay(); } : null;
-    modal.showModal();
+    modal._win = el;
+    morph(frameOf(el), panelOf(modal), () => modal.showModal());
   }
   const letter = (d, el) => () => {
     const s = surprise(d);
     store.set(seenKey(d), "1"); el.classList.add("seen"); updateHint();
-    show(d, { caption: s.title || `Jour ${d}`, message: s.message, image: s.image, link: s.link, replay: hasGame(d) ? () => replayGame(d, el) : null });
+    show(d, { caption: s.title || `Jour ${d}`, message: s.message, image: s.image, link: s.link, replay: hasGame(d) ? () => replayGame(d, el) : null }, el);
   };
 
   // ---------- Mini-jeux ----------
-  const game = document.getElementById("game");
-  game.querySelector(".game-close").onclick = () => game.close();
-  function openGame(d, cfg, onWin) {
+  game.querySelector(".game-close").onclick = () => closeDlg(game);
+  function openGame(d, cfg, onWin, el) {
+    pending = Math.max(0, pending - 1);
     game.querySelector(".game-day").textContent = `${d} décembre`;
     game.querySelector(".game-title").textContent = cfg.name || "Jeu";
     const zone = game.querySelector(".game-zone");
     zone.className = "game-zone"; zone.dataset.type = cfg.type;
-    game.showModal();
-    game.scrollTop = 0;
-    window.GAMES[cfg.type](zone, cfg, () => { game.close(); onWin(); }, gameKey(d));
+    game._win = el;
+    morph(frameOf(el), game, () => {
+      game.showModal();
+      game.scrollTop = 0;
+      window.GAMES[cfg.type](zone, cfg, () => { game.close(); onWin(); }, gameKey(d));
+    });
   }
   function playGame(d, el) {
-    el.classList.add("open"); el.classList.remove("today"); lastWin = el;
-    setTimeout(() => openGame(d, surprise(d).game, () => { store.set(doneKey(d), "1"); letter(d, el)(); }), 800);
+    el.classList.add("open"); el.classList.remove("today"); lastWin = el; pending++;
+    setTimeout(() => openGame(d, surprise(d).game, () => { store.set(doneKey(d), "1"); letter(d, el)(); }, el), 800);
   }
   function replayGame(d, el) {
     store.del(gameKey(d)); store.del(doneKey(d));
@@ -141,10 +163,10 @@
   }
 
   // En revenant à la rue, la fenêtre se referme
-  let lastWin = null;
+  let lastWin = null, pending = 0;
   document.querySelectorAll("#modal, #game").forEach((dlg) => dlg.addEventListener("close", () => {
     setTimeout(() => {
-      if (lastWin && !document.querySelector("#modal[open], #game[open]")) { lastWin.classList.remove("open"); lastWin = null; }
+      if (lastWin && !pending && !document.querySelector("#modal[open], #game[open]")) { lastWin.classList.remove("open"); lastWin = null; }
     }, 50);
   }));
 
@@ -159,7 +181,7 @@
       return;
     }
     if (hasGame(d) && !store.get(doneKey(d))) return playGame(d, el);
-    el.classList.add("open"); el.classList.remove("today"); lastWin = el;
+    el.classList.add("open"); el.classList.remove("today"); lastWin = el; pending++;
     setTimeout(letter(d, el), 800);
   }
 

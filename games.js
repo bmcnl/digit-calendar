@@ -273,7 +273,6 @@ window.GAMES.scratchCard = (root, cfg, done, saveKey) => {
           <span>Table pour deux</span>
         </div>
         <div class="sc-face">
-          <p class="sc-kicker">${cfg.kicker || "Bon pour"}</p>
           <p class="sc-title">${cfg.prize}</p>
           <p class="sc-note">${cfg.detail || ""}</p>
         </div>

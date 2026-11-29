@@ -49,8 +49,7 @@ window.SURPRISES = {
     game: {
       type: "scratchCard",
       name: "Carte à gratter",
-      kicker: "Bon pour",
-      prize: "Un dîner pour deux au restaurant",
+      prize: "Bon pour un dîner pour deux au restaurant",
       detail: "Ton chef s'occupe de la réservation.",
     },
   },
