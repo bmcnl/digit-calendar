@@ -70,7 +70,12 @@ window.GAMES = {
       wordCells(w).forEach((c) => c.box.classList.add("cw-hl"));
       current.box.classList.add("cw-cur");
       w.li.classList.add("cw-active");
+      if (root.classList.contains("cw-won")) return showWon();
       clueBar.innerHTML = `<b>${w.num} ${w.dir === "A" ? "→" : "↓"}</b> ${w.clue}`;
+    }
+    function showWon() {
+      clueBar.classList.add("cw-clue-won");
+      clueBar.textContent = "🎉 Grille complétée, félicitations !";
     }
     function focusWord(w) {
       dir = w.dir;
@@ -95,6 +100,7 @@ window.GAMES = {
       Object.values(cells).forEach((c) => c.box.classList.toggle("cw-good", c.words.some((w) => w.li.classList.contains("cw-ok"))));
       if (all && !root.classList.contains("cw-won")) {
         root.classList.add("cw-won");
+        showWon();
         window.fireworks?.(6000);
         setTimeout(done, 2600);
       }
@@ -131,7 +137,7 @@ window.GAMES = {
     });
 
     const wasWon = Object.values(cells).every((c) => c.input.value === c.letter);
-    if (wasWon) root.classList.add("cw-won");
+    if (wasWon) { root.classList.add("cw-won"); showWon(); }
     check();
     if (!wasWon) focusWord(words.slice().sort((a, b) => a.num - b.num)[0]);
   },
