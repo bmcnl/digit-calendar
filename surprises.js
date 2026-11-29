@@ -27,7 +27,24 @@ window.SURPRISES = {
       ],
     },
   },
-  2:  { title: "Jour 2", message: "Écris ton message ici." },
+  2: {
+    title: "Bruges, notre Venise du Nord",
+    message: "Les canaux, les briques rouges, et toi à côté de moi. Mon souvenir préféré. ❤️",
+    image: "photos/jour2.jpg",
+    // Devine la photo : la photo est floue, elle se précise à chaque mauvaise réponse
+    game: {
+      type: "guessPhoto",
+      name: "Devine la photo",
+      image: "photos/jour2.jpg",
+      question: "Où avons-nous pris cette photo ?",
+      answers: ["bruges", "brugge", "brugges", "brujas"],
+      hints: [
+        "Un pays connu pour ses frites, ses gaufres et son chocolat.",
+        "On la surnomme la « Venise du Nord ».",
+        "Des canaux, des briques rouges, des petits bateaux de touristes…",
+      ],
+    },
+  },
   3:  { title: "Jour 3", message: "Écris ton message ici." },
   4:  { title: "Jour 4", message: "Écris ton message ici." },
   5:  { title: "Jour 5", message: "Écris ton message ici." },

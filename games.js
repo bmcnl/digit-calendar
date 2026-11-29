@@ -201,3 +201,54 @@ window.fireworks = (duration = 5000) => {
   }
   requestAnimationFrame(frame);
 };
+
+// Devine la photo : la photo floue se précise à chaque essai raté, avec un indice.
+window.GAMES.guessPhoto = (root, cfg, done, saveKey) => {
+  const norm = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+  const answers = cfg.answers.map(norm);
+  const hints = cfg.hints || [];
+  let st = { tries: 0, won: false };
+  try { st = { ...st, ...JSON.parse(localStorage.getItem(saveKey)) }; } catch {}
+  const persist = () => { try { localStorage.setItem(saveKey, JSON.stringify(st)); } catch {} };
+
+  root.innerHTML = `
+    <div class="gp-photo"><img src="${cfg.image}" alt="Photo mystère"></div>
+    <p class="gp-q">${cfg.question}</p>
+    <form class="gp-form">
+      <input id="gp-input" type="text" autocomplete="off" placeholder="Ta réponse…" aria-label="Ta réponse">
+      <button type="submit">Valider</button>
+    </form>
+    <p class="gp-feedback" aria-live="polite"></p>
+    <ul class="gp-hints"></ul>`;
+  const img = root.querySelector("img"), fb = root.querySelector(".gp-feedback"), list = root.querySelector(".gp-hints");
+  const form = root.querySelector("form"), input = root.querySelector("input");
+
+  function render() {
+    const blur = st.won ? 0 : Math.max(6, 26 - st.tries * 5);
+    img.style.filter = `blur(${blur}px)`;
+    list.innerHTML = hints.slice(0, st.tries).map((h, i) => `<li><b>Indice ${i + 1}</b> ${h}</li>`).join("");
+    if (st.won) {
+      form.hidden = true;
+      fb.className = "gp-feedback gp-ok";
+      fb.textContent = "Bravo, c'est bien Bruges ! 🎉";
+    }
+  }
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = norm(input.value);
+    if (!v) return;
+    if (answers.some((a) => v.includes(a))) {
+      st.won = true; persist(); render();
+      window.fireworks?.(6000);
+      setTimeout(done, 2600);
+    } else {
+      st.tries++; persist(); render();
+      fb.className = "gp-feedback gp-no";
+      fb.textContent = st.tries <= hints.length ? "Pas tout à fait… la photo se précise, et voilà un indice." : "Toujours pas… regarde bien les canaux !";
+      input.value = ""; input.focus();
+      form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+    }
+  });
+  render();
+  if (!st.won) setTimeout(() => input.focus(), 50);
+};
