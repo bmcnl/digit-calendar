@@ -30,9 +30,10 @@
   <canvas id="snow"></canvas>
 
   <section id="gate" class="gate">
-    <div class="gate-card">
-      <p class="gate-sign">Maison des Surprises</p>
-      <p class="gate-to">Pour Bibiche, une fenêtre par jour jusqu'à Noël</p>
+    <div class="gate-hero">
+      <div class="gate-house" aria-hidden="true"></div>
+      <h1 class="gate-title">Bienvenue dans la Maison des Surprises</h1>
+      <p class="gate-to">Pour Bibiche : chaque jour jusqu'à Noël, une fenêtre s'allume et cache une surprise.</p>
       <div id="countdown-box">
         <p class="gate-label">Les fenêtres s'allument dans</p>
         <div class="countdown">
@@ -42,10 +43,11 @@
           <div><b id="cd-s">00</b><span>sec</span></div>
         </div>
       </div>
-      <form id="pw-form" hidden>
-        <label class="gate-label" for="pw">Code d'entrée</label>
+      <button class="btn btn-primary gate-enter" id="gate-enter" type="button" hidden>Entrer dans la maison</button>
+      <form id="pw-form" class="gate-card" hidden>
+        <label class="gate-label" for="pw">Le code d'entrée</label>
         <input id="pw" type="password" autocomplete="current-password" placeholder="Ton code">
-        <button class="btn btn-primary" type="submit">Entrer</button>
+        <button class="btn btn-primary" type="submit">Pousser la porte</button>
         <p class="pw-err" hidden>Ce n'est pas le bon code. Réessaie.</p>
       </form>
     </div>

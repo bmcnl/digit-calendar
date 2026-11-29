@@ -10,19 +10,27 @@
   const form = document.getElementById("pw-form");
   const box = document.getElementById("countdown-box");
 
+  const house = gate.querySelector(".gate-house");
+  if (window.SHOP_SVG) house.innerHTML = window.SHOP_SVG();
+  const btn = document.getElementById("gate-enter");
   const enter = () => {
+    house.innerHTML = ""; // évite deux jeux d'identifiants SVG identiques
     gate.hidden = true;
     document.getElementById("scene").hidden = false;
     const s = document.createElement("script"); s.src = "app.js"; document.body.appendChild(s);
   };
 
   let ok = false; try { ok = localStorage.getItem(KEY) === window.PASSWORD_SHA256; } catch {}
-  if (ok && (TEST || Date.now() >= target)) return enter();
+  // Une fois le code donné sur cet appareil, « Entrer » ouvre directement ; sinon il montre le champ du code.
+  btn.addEventListener("click", () => {
+    if (ok) return enter();
+    btn.hidden = true; form.hidden = false; document.getElementById("pw").focus({ preventScroll: true });
+  });
 
   const pad = (n) => String(n).padStart(2, "0");
   function tick() {
     const ms = target - Date.now();
-    if (TEST || ms <= 0) { box.hidden = true; form.hidden = false; return; }
+    if (TEST || ms <= 0) { box.hidden = true; if (form.hidden) btn.hidden = false; return; }
     const t = Math.floor(ms / 1000);
     document.getElementById("cd-d").textContent = Math.floor(t / 86400);
     document.getElementById("cd-h").textContent = pad(Math.floor(t / 3600) % 24);
