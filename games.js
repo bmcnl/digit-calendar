@@ -93,7 +93,11 @@ window.GAMES = {
         if (!ok) all = false;
       });
       Object.values(cells).forEach((c) => c.box.classList.toggle("cw-good", c.words.some((w) => w.li.classList.contains("cw-ok"))));
-      if (all) { root.classList.add("cw-won"); setTimeout(done, 900); }
+      if (all && !root.classList.contains("cw-won")) {
+        root.classList.add("cw-won");
+        window.fireworks?.(6000);
+        setTimeout(done, 2600);
+      }
     }
 
     Object.values(cells).forEach((cell) => {
@@ -126,7 +130,68 @@ window.GAMES = {
       });
     });
 
+    const wasWon = Object.values(cells).every((c) => c.input.value === c.letter);
+    if (wasWon) root.classList.add("cw-won");
     check();
-    if (!root.classList.contains("cw-won")) focusWord(words.slice().sort((a, b) => a.num - b.num)[0]);
+    if (!wasWon) focusWord(words.slice().sort((a, b) => a.num - b.num)[0]);
   },
+};
+
+// Feu d'artifice plein écran, au-dessus des fenêtres ouvertes (couche "popover").
+window.fireworks = (duration = 5000) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let host = document.getElementById("fireworks");
+  if (!host) {
+    host = document.createElement("canvas");
+    host.id = "fireworks";
+    host.setAttribute("popover", "manual");
+    document.body.appendChild(host);
+  }
+  const raise = () => { try { host.hidePopover(); } catch {} try { host.showPopover(); } catch {} };
+  raise();
+  // Garde le feu d'artifice au premier plan si une autre fenêtre s'ouvre
+  const obs = new MutationObserver(raise);
+  document.querySelectorAll("dialog").forEach((d) => obs.observe(d, { attributes: true, attributeFilter: ["open"] }));
+
+  const ctx = host.getContext("2d");
+  const W = (host.width = innerWidth * devicePixelRatio), H = (host.height = innerHeight * devicePixelRatio);
+  const colors = ["#ff5b8d", "#ffd77a", "#7ef0c0", "#8f7bff", "#ff8a4c", "#ffffff"];
+  const rockets = [], sparks = [];
+  const end = performance.now() + duration;
+  let last = 0;
+
+  function launch() {
+    rockets.push({ x: W * (.15 + Math.random() * .7), y: H, vx: (Math.random() - .5) * 2, vy: -(H / 75) * (.8 + Math.random() * .35), c: colors[(Math.random() * colors.length) | 0] });
+  }
+  function burst(r) {
+    const n = 60 + ((Math.random() * 40) | 0);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2, sp = (Math.random() * .6 + .6) * devicePixelRatio * 4.5;
+      sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: Math.random() < .2 ? "#fff" : r.c });
+    }
+  }
+  function frame(t) {
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.22)";
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    if (t < end && t - last > 380) { launch(); if (Math.random() < .5) launch(); last = t; }
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i];
+      r.x += r.vx; r.y += r.vy; r.vy += .12 * devicePixelRatio;
+      ctx.fillStyle = r.c; ctx.fillRect(r.x, r.y, 3 * devicePixelRatio, 6 * devicePixelRatio);
+      if (r.vy >= -1) { burst(r); rockets.splice(i, 1); }
+    }
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.x += p.vx; p.y += p.vy; p.vx *= .97; p.vy = p.vy * .97 + .06 * devicePixelRatio; p.life -= .013;
+      if (p.life <= 0) { sparks.splice(i, 1); continue; }
+      ctx.globalAlpha = p.life; ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 2.2 * devicePixelRatio, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (t < end || rockets.length || sparks.length) requestAnimationFrame(frame);
+    else { obs.disconnect(); ctx.clearRect(0, 0, W, H); try { host.hidePopover(); } catch {} }
+  }
+  requestAnimationFrame(frame);
 };

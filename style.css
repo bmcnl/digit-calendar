@@ -346,3 +346,9 @@ dialog.game {
 .cw-active { background: #efe6ff; }
 .cw-ok span { text-decoration: line-through; color: var(--green); }
 @media (max-width: 420px) { .cw-lists { grid-template-columns: 1fr; } }
+
+#fireworks {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; margin: 0; padding: 0; border: 0;
+  background: transparent; pointer-events: none; max-width: none; max-height: none;
+}
+#fireworks::backdrop { background: transparent; }
