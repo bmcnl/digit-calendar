@@ -5,4 +5,4 @@ Calendrier de l'Avent digital : une maison avec 24 fenêtres qui s'ouvrent jour 
 
 - Ouvre `index.html` dans un navigateur (ou publie via GitHub Pages).
 - Personnalise les messages, images et liens dans `surprises.js`.
-- Ajoute `?test` à l'URL pour tout débloquer et vérifier.
+- Ajoute `?test` ou `#test` à l'URL pour tout débloquer et vérifier.

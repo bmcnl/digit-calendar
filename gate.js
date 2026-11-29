@@ -1,5 +1,5 @@
 (() => {
-  const TEST = new URLSearchParams(location.search).has("test");
+  const TEST = new URLSearchParams(location.search).has("test") || location.hash === "#test";
   const H = window.OPEN_HOUR ?? 8;
   const now = new Date();
   // Prochain 1er décembre à 8h (ou celui de cette année si on est déjà en décembre)

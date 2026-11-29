@@ -1,6 +1,6 @@
 (() => {
   // Ajoute ?test à l'URL pour ouvrir toutes les fenêtres (pratique pour vérifier).
-  const TEST = new URLSearchParams(location.search).has("test");
+  const TEST = new URLSearchParams(location.search).has("test") || location.hash === "#test";
   const now = new Date();
   const isDecember = now.getMonth() === 11;
   const H = window.OPEN_HOUR ?? 8;
