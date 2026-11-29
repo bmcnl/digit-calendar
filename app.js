@@ -1,11 +1,11 @@
 (() => {
-  // Ajoute ?test ou #test à l'URL pour débloquer toutes les fenêtres (pratique pour vérifier).
+  // #test dans l'URL, ou UNLOCK_ALL = true dans surprises.js : toutes les friandises sont ouvrables.
   const TEST = new URLSearchParams(location.search).has("test") || location.hash === "#test" || window.UNLOCK_ALL === true;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const now = new Date();
   const isDecember = now.getMonth() === 11;
   const H = window.OPEN_HOUR ?? 8;
-  // Avant l'heure d'ouverture, la fenêtre du jour reste fermée
+  // Avant l'heure d'ouverture, la friandise du jour reste voilée
   const todayNum = isDecember ? now.getDate() - (now.getHours() < H ? 1 : 0) : 0;
   const unlocked = (d) => TEST || (isDecember && d <= todayNum);
 
@@ -19,7 +19,7 @@
   const seenKey = (d) => `advent-seen-${d}`;
   const surprise = (d) => (window.SURPRISES || {})[d] || {};
   const hasGame = (d) => { const g = surprise(d).game; return !!(g && window.GAMES?.[g.type]); };
-  const REPLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+  const REPLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
   const root = document.documentElement;
 
   // ---------- Le tintement (synthétisé, aucun fichier son) ----------
@@ -48,7 +48,7 @@
     } catch {}
   }
 
-  // La fenêtre ouverte grandit jusqu'à devenir la lettre ou la pièce du jeu (View Transitions).
+  // La friandise ouverte grandit jusqu'à devenir la lettre ou la pièce du jeu (View Transitions).
   // shortcut: sans View Transitions (navigateurs anciens), on garde l'ouverture simple sans zoom.
   const canVT = !reduced && typeof document.startViewTransition === "function";
   const frameOf = (el) => el?.querySelector(".w-glass");
@@ -60,122 +60,56 @@
     vt.finished.catch(() => {}).finally(() => { to.style.viewTransitionName = ""; root.classList.remove("vt"); });
   }
 
-  // ---------- La façade : des toits (le 1er) jusqu'à la vitrine du rez-de-chaussée (le 24) ----------
-  const FLOORS = [
-    { cls: "roof-row", days: [1, 2, 3] },
-    { cls: "f5 balcony", days: [4, 5, 6, 7] },
-    { cls: "f4", days: [8, 9, 10, 11] },
-    { cls: "f3", days: [12, 13, 14, 15] },
-    { cls: "f2 balcony", days: [16, 17, 18, 19] },
-    { cls: "f1", days: [20, 21, 22, 23] },
-  ];
-  const wins = {};
+  // ---------- La devanture : 12 friandises dans chaque vitrine ----------
+  const shop = document.getElementById("shop");
+  shop.innerHTML = window.SHOP_SVG();
+  const bokeh = document.createElement("div");
+  bokeh.className = "bokeh"; bokeh.setAttribute("aria-hidden", "true");
+  const lights = [];
+  for (let i = 0; i < 9; i++) lights.push([6 + i * 5.2, 1.5 + (i % 3) * 2.6]);
+  for (let i = 0; i < 11; i++) lights.push([1 + (i % 2) * 3.4, 12 + i * 6.6]);
+  bokeh.innerHTML = lights.map(([x, y], i) => `<i style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--s:${(16 + (i * 7) % 15)}px;animation-delay:${((i * .37) % 3).toFixed(1)}s"></i>`).join("");
+  shop.appendChild(bokeh);
 
-  function makeSlot(d) {
-    const slot = document.createElement("div");
-    slot.className = "slot";
+  const GRID = { x: [24, 244], y0: 166, cw: 44, ch: 56 };
+  const treats = {};
+  function makeTreat(d) {
+    const k = d - 1, win = k < 12 ? 0 : 1, i = k % 12, col = i % 3, row = Math.floor(i / 3);
+    const x = GRID.x[win] + col * GRID.cw, y = GRID.y0 + row * GRID.ch;
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "win";
+    b.className = "treat";
     b.dataset.day = d;
-    b.setAttribute("aria-label", `Fenêtre du ${d} décembre`);
-    b.innerHTML = `<span class="w-frame"><span class="w-glass"><span class="w-room">${window.SCENE_OF(d)}<i class="w-dark"></i><i class="w-lamp"></i></span><i class="w-fog"></i><i class="w-bars"></i><i class="w-shutter l"></i><i class="w-shutter r"></i></span></span>`;
-    if (!unlocked(d)) { b.classList.add("locked"); b.setAttribute("aria-label", `Fenêtre du ${d} décembre, pas encore ouverte`); }
-    if (d === todayNum) b.classList.add("today", "lit");
-    if (store.get(seenKey(d))) b.classList.add("seen", "lit", "open");
+    b.style.cssText = `left:${(x / 4).toFixed(3)}%;top:${(y / 5.6).toFixed(3)}%;width:${(GRID.cw / 4).toFixed(3)}%;height:${(GRID.ch / 5.6).toFixed(3)}%`;
+    if (d === 24) b.classList.add("grand");
+    b.setAttribute("aria-label", `Friandise du ${d} décembre`);
+    b.innerHTML = `<span class="w-glass">${window.TREAT(d)}</span><i class="tag">${d}</i><i class="spark"></i>`;
+    if (!unlocked(d)) { b.classList.add("locked"); b.setAttribute("aria-label", `Friandise du ${d} décembre, pas encore ouverte`); }
+    if (d === todayNum) b.classList.add("today");
+    if (store.get(seenKey(d))) b.classList.add("seen");
     b.addEventListener("click", () => openDay(d, b));
-    slot.appendChild(b);
-    const plaque = document.createElement("span");
-    plaque.className = "plaque";
-    plaque.textContent = d;
-    slot.appendChild(plaque);
+    shop.appendChild(b);
     if (unlocked(d) && hasGame(d)) {
       const r = document.createElement("button");
       r.type = "button";
-      r.className = "w-replay";
+      r.className = "t-replay";
       r.dataset.replay = d;
+      r.style.cssText = `left:${((x + GRID.cw - 13) / 4).toFixed(3)}%;top:${((y - 7) / 5.6).toFixed(3)}%`;
       r.setAttribute("aria-label", `Rejouer le défi du ${d} décembre`);
-      r.innerHTML = `${REPLAY}<span>Rejouer</span>`;
+      r.innerHTML = REPLAY;
       r.addEventListener("click", () => replayGame(d, b));
-      slot.appendChild(r);
+      shop.appendChild(r);
     }
-    wins[d] = b;
-    return slot;
+    treats[d] = b;
   }
-
-  const building = document.getElementById("building");
-  building.innerHTML = `<div class="roof"><div class="chimneys"><i></i><i></i><i></i></div><div class="mansard"></div></div><div class="cornice"></div>`;
-  const mansard = building.querySelector(".mansard");
-  FLOORS.forEach((f, i) => {
-    const row = i === 0 ? mansard : document.createElement("div");
-    if (i > 0) { row.className = `floor ${f.cls}`; building.appendChild(row); }
-    f.days.forEach((d) => row.appendChild(makeSlot(d)));
-  });
-  const ground = document.createElement("div");
-  ground.className = "ground";
-  ground.innerHTML = `
-    <div class="shop"><p class="fascia">Maison des Surprises</p><div class="shop-slot"></div></div>
-    <div class="porte" aria-hidden="true"><i class="porte-arch"></i><i class="wreath"></i></div>
-    <div class="cafe" aria-hidden="true"><i class="awning"></i><i class="cafe-win"></i></div>`;
-  ground.querySelector(".shop-slot").appendChild(makeSlot(24));
-  wins[24].classList.add("vitrine");
-  building.appendChild(ground);
-
-  // ---------- Décorations de Noël ----------
-  const D = window.DECOR;
-  document.querySelectorAll(".mansard .win, .f3 .win").forEach((w) => w.insertAdjacentHTML("beforeend", `<i class="w-wreath">${D.WREATH}</i>`));
-  document.querySelectorAll(".f4 .win").forEach((w) => w.insertAdjacentHTML("beforeend", `<i class="w-box">${D.box(false)}</i>`));
-  document.querySelectorAll(".f1 .win").forEach((w) => w.insertAdjacentHTML("beforeend", `<i class="w-box">${D.box(true)}</i>`));
-  building.querySelector(".roof").insertAdjacentHTML("beforeend", `<i class="santa">${D.SANTA}</i><i class="deco deco-roof"></i>`);
-  building.querySelector(".f5").insertAdjacentHTML("beforeend", `<i class="deco deco-balcony"></i><i class="elf elf-a">${D.elf("sit")}</i>`);
-  building.querySelector(".f2").insertAdjacentHTML("beforeend", `<i class="deco deco-balcony"></i><i class="elf elf-b">${D.elf("hang")}</i>`);
-  building.querySelectorAll(".f4, .f3, .f1").forEach((f) => f.insertAdjacentHTML("beforeend", `<i class="deco deco-cornice"></i>`));
-  ground.insertAdjacentHTML("beforeend", `<i class="elf elf-c">${D.elf("gift")}</i>`);
-  ground.querySelector(".porte").insertAdjacentHTML("beforeend", `<i class="deco deco-porte"></i>`);
-  ground.querySelector(".cafe").insertAdjacentHTML("beforeend", `<i class="deco deco-cafe"></i>`);
-  ground.querySelector(".shop").insertAdjacentHTML("beforeend", `<i class="deco deco-shop"></i>`);
-  document.querySelector(".pavement").insertAdjacentHTML("beforeend", `<i class="xmas-tree">${D.TREE}</i>`);
-  building.querySelector(".roof").insertAdjacentHTML("beforeend", `<i class="robin robin-a">${D.ROBIN}</i><i class="robin robin-c">${D.ROBIN}</i>`);
-  const pav = document.querySelector(".pavement");
-  pav.insertAdjacentHTML("beforeend", `<i class="robin robin-b">${D.ROBIN}</i><div class="chalk"><span>Une fenêtre<br>par jour</span></div>`);
-  // Lumières floues, comme une guirlande vue de près sur un arbre
-  const bokeh = document.createElement("div");
-  bokeh.className = "bokeh"; bokeh.setAttribute("aria-hidden", "true");
-  bokeh.innerHTML = Array.from({ length: 16 }, (_, i) => {
-    const left = i % 2 ? 100 - Math.random() * 7 : Math.random() * 7, size = 14 + Math.random() * 20;
-    return `<i style="left:${left.toFixed(1)}%;top:${(4 + (i * 6.1) % 90).toFixed(1)}%;width:${size.toFixed(0)}px;height:${size.toFixed(0)}px;animation-delay:${(Math.random() * 3).toFixed(1)}s"></i>`;
-  }).join("");
-  document.body.appendChild(bokeh);
-  // Les guirlandes sont dessinées à la largeur réelle de l'écran
-  function dress() {
-    const w = building.clientWidth, put = (sel, svg) => building.querySelectorAll(sel).forEach((el) => { el.innerHTML = svg; });
-    put(".deco-roof", D.lights(Math.round(w * 0.86), 8, 56));
-    put(".deco-balcony", D.garland(Math.round(w * 0.98), 8, 86));
-    put(".deco-cornice", D.lights(Math.round(w * 1.02), 7, 62));
-    const pw = ground.querySelector(".porte").clientWidth, cw = ground.querySelector(".cafe").clientWidth, sw = ground.querySelector(".shop").clientWidth;
-    put(".deco-porte", D.garland(Math.round(pw * 1.3), 7, Math.round(pw * 0.65)));
-    put(".deco-cafe", D.lights(Math.round(cw * 1.1), 6, 34));
-    put(".deco-shop", D.garland(Math.round(sw), 6, Math.round(sw / 2)));
-  }
-  dress();
-  let dressT;
-  addEventListener("resize", () => { clearTimeout(dressT); dressT = setTimeout(dress, 150); });
-
-  // La rue s'allume : réverbères puis fenêtres déjà ouvertes, d'en haut vers le bas
-  building.classList.add("dusk");
-  requestAnimationFrame(() => setTimeout(() => building.classList.remove("dusk"), reduced ? 0 : 350));
+  for (let d = 1; d <= 24; d++) makeTreat(d);
 
   const hint = document.getElementById("hint");
   function updateHint() {
-    const seen = Object.keys(wins).filter((d) => store.get(seenKey(d))).length;
-    if (seen) hint.textContent = seen === 24 ? "Toutes les fenêtres sont allumées" : `Encore ${24 - seen} fenêtre${24 - seen > 1 ? "s" : ""} à ouvrir`;
+    const seen = Object.keys(treats).filter((d) => store.get(seenKey(d))).length;
+    if (seen) hint.textContent = seen === 24 ? "Toutes les friandises sont ouvertes" : `Encore ${24 - seen} friandise${24 - seen > 1 ? "s" : ""} à ouvrir`;
   }
   updateHint();
-
-  // On arrive face à la fenêtre du jour (sinon la première encore fermée)
-  const startDay = todayNum >= 1 && todayNum <= 24 ? todayNum
-    : (Array.from({ length: 24 }, (_, i) => i + 1).find((d) => unlocked(d) && !store.get(seenKey(d))) || 1);
-  setTimeout(() => wins[startDay].scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" }), reduced ? 0 : 900);
 
   // ---------- La lettre du jour ----------
   const modal = document.getElementById("modal");
@@ -190,7 +124,8 @@
     pending = Math.max(0, pending - 1);
     modal.querySelector(".stamp-day").textContent = d;
     const sc = modal.querySelector(".letter-scene");
-    sc.hidden = !scene; sc.innerHTML = scene || "";
+    sc.querySelector("svg")?.remove();
+    sc.hidden = !scene; if (scene) sc.insertAdjacentHTML("beforeend", scene);
     const fig = modal.querySelector(".letter-photo");
     fig.hidden = !image;
     if (image) fig.querySelector("img").src = image;
@@ -207,10 +142,10 @@
   const letter = (d, el) => () => {
     const s = surprise(d);
     store.set(seenKey(d), "1"); el.classList.add("seen"); updateHint();
-    show(d, { caption: s.title || `Jour ${d}`, message: s.message, image: s.image, link: s.link, scene: window.SCENE_OF(d), replay: hasGame(d) ? () => replayGame(d, el) : null }, el);
+    show(d, { caption: s.title || `Jour ${d}`, message: s.message, image: s.image, link: s.link, scene: window.TREAT(d), replay: hasGame(d) ? () => replayGame(d, el) : null }, el);
   };
 
-  // ---------- Mini-jeux : on entre dans la pièce ----------
+  // ---------- Mini-jeux : on entre dans la boutique ----------
   game.querySelector(".game-close").onclick = () => closeDlg(game);
   function openGame(d, cfg, onWin, el) {
     pending = Math.max(0, pending - 1);
@@ -225,17 +160,17 @@
       window.GAMES[cfg.type](zone, cfg, () => { game.close(); onWin(); }, gameKey(d));
     });
   }
-  // La persienne met un peu plus d'une seconde à s'ouvrir ; si elle est déjà ouverte, on entre aussitôt.
-  const openTime = (el) => (reduced ? 250 : el.classList.contains("open") ? 300 : 1500);
-  function openWindow(el) {
+  // La friandise se soulève et tinte avant d'ouvrir la lettre ; déjà ouverte, on entre aussitôt.
+  const openTime = (el) => (reduced ? 250 : el.classList.contains("seen") ? 300 : 800);
+  function openTreat(el) {
     const wait = openTime(el);
     chime();
-    el.classList.add("lit", "open"); el.classList.remove("today");
+    el.classList.add("open"); el.classList.remove("today");
     lastWin = el; pending++;
     return wait;
   }
   function playGame(d, el) {
-    const wait = openWindow(el);
+    const wait = openTreat(el);
     setTimeout(() => openGame(d, surprise(d).game, () => { store.set(doneKey(d), "1"); letter(d, el)(); }, el), wait);
   }
   function replayGame(d, el) {
@@ -243,14 +178,11 @@
     playGame(d, el);
   }
 
-  // En revenant à la façade, une fenêtre jamais terminée referme sa persienne ; une fenêtre ouverte reste allumée.
+  // En revenant à la devanture, la friandise se repose
   let lastWin = null, pending = 0;
   document.querySelectorAll("#modal, #game").forEach((dlg) => dlg.addEventListener("close", () => {
     setTimeout(() => {
-      if (lastWin && !pending && !document.querySelector("#modal[open], #game[open]")) {
-        if (!lastWin.classList.contains("seen")) lastWin.classList.remove("open", "lit");
-        lastWin = null;
-      }
+      if (lastWin && !pending && !document.querySelector("#modal[open], #game[open]")) { lastWin.classList.remove("open"); lastWin = null; }
     }, 50);
   }));
 
@@ -260,28 +192,28 @@
       const wait = isDecember ? d - todayNum : null;
       show(d, {
         caption: "Pas encore",
-        message: wait ? `Encore ${wait} jour${wait > 1 ? "s" : ""} avant que cette fenêtre s'allume.` : "Cette fenêtre s'allumera en décembre.",
-      });
+        message: wait ? `Encore ${wait} jour${wait > 1 ? "s" : ""} avant que cette friandise sorte de la vitrine.` : "Cette friandise sortira de la vitrine en décembre.",
+      }, el);
       return;
     }
     if (hasGame(d) && !store.get(doneKey(d))) return playGame(d, el);
-    const wait = openWindow(el);
+    const wait = openTreat(el);
     setTimeout(letter(d, el), wait);
   }
 
-  // ---------- Neige légère ----------
+  // ---------- Neige : gros flocons doux ----------
   const c = document.getElementById("snow"), ctx = c.getContext("2d");
   let flakes = [];
   function resize() {
     c.width = innerWidth; c.height = innerHeight;
-    flakes = Array.from({ length: Math.round(innerWidth / 9) }, () => ({
+    flakes = Array.from({ length: Math.round(innerWidth / 8) }, () => ({
       x: Math.random() * c.width, y: Math.random() * c.height,
-      r: Math.random() * 1.8 + .5, s: Math.random() * .45 + .2, w: Math.random() * 6.28,
+      r: Math.random() * 2.6 + .8, s: Math.random() * .5 + .25, w: Math.random() * 6.28,
     }));
   }
   function tick() {
     ctx.clearRect(0, 0, c.width, c.height);
-    ctx.fillStyle = "rgba(255,255,255,.75)";
+    ctx.fillStyle = "rgba(255,255,255,.9)";
     for (const f of flakes) {
       f.y += f.s; f.w += .01; f.x += Math.sin(f.w) * .3;
       if (f.y > c.height) { f.y = -4; f.x = Math.random() * c.width; }

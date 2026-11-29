@@ -1,35 +1,25 @@
 # Design — Maison des Surprises
 
-Façade haussmannienne à la tombée de la nuit, habillée pour Noël. Une fenêtre par jour, des toits (1er) jusqu'à la vitrine du rez-de-chaussée (24). Mode : Experience, mobile d'abord.
+Une devanture de boulangerie de Noël peinte à la gouache (références du 29 novembre 2026). Les 24 friandises sont posées sur des étagères dans les deux grandes vitrines ; une friandise par jour. Mode : Experience, mobile d'abord.
+
+## Composition
+Une seule illustration en SVG (400 × 560) : enseigne « Maison des Surprises » sous une guirlande et un grand nœud, deux vitrines voûtées éclairées (12 friandises chacune), porte à couronne « OPEN » au centre, soubassement bordeaux, neige et chemin pavé rose, ardoise « Une friandise par jour », sapin décoré, rouges-gorges, branche avec lumières floues à gauche. Les friandises sont des boutons posés par-dessus, alignés en pourcentage.
 
 ## Couleurs
-| Rôle | Valeur |
-|---|---|
-| Ciel, fond | bleu nuit `#1b2445` → `#34407a`, horizon rose `#b98494` et or `#e8b77c` |
-| Pierre, papier | crème `#f3e2c0`, ivoire `#fbf6ea` |
-| Encre (traits) | `#2b2540` |
-| Lumière, dorure | or patiné `#c9a35a`, `#e7c98a`, lumière `#f6d38c` |
-| Accents, rubans | bordeaux `#7b2232`, rouge Père Noël `#b3262e` |
-| Touches | rose poudré `#e3b5b8`, vert sapin `#2f5a47` |
-| Plaques | émail bleu `#23408a`, chiffres blancs |
-| Zinc | `#5d6b85` |
+Brique et rose poudré (mur flou `#d99a8e`), rouge chaud de la façade `#e2324a` → `#b01631`, bordeaux `#a3182a`, vitrine ambre `#ffe0a8` → `#f29458`, neige `#fff`, vert sapin `#2f6a45`, or `#e6b350`.
 
 ## Typographie
-- Titres, enseigne : Bodoni Moda (italique 700).
-- Numéros des jours : Barlow Condensed 600 sur plaques émaillées.
-- Texte : Figtree 400–600, 16 px minimum.
+Yellowtail (enseigne, indice), Old Standard TT (titres), Josefin Sans (numéros), Figtree (texte, 16 px minimum).
 
-## Matières et dessin
-Trait fin (1 px, encre), aplats doux, papier grainé (bruit SVG), feuille d'or, rubans de satin, buée, flocons. Décorations de Noël au trait, façon livre illustré ancien : guirlandes de sapin à nœuds bordeaux, guirlandes lumineuses, couronnes, jardinières, grand sapin, Père Noël sur le toit, lutins. Jamais de cartoon criard.
+## Rendu « peint »
+Pas de contours : aplats doux, reflets blancs, filtre SVG `#paint` (bords ondulés + coups de pinceau, sur la devanture) et `#hand` (sur chaque friandise). Grain de papier léger sur tout l'écran.
 
-## États d'une fenêtre
-- Verrouillée : persiennes fermées, sombre.
-- Disponible : lumière tamisée entre les lames.
-- Du jour : la plus lumineuse, halo qui respire, centrée à l'arrivée.
-- Ouverte : persiennes repliées, lumière chaude, scène visible ; reste allumée.
+## États d'une friandise
+- Pas encore : derrière la buée, floue et délavée.
+- Du jour : halo qui respire, elle sautille doucement.
+- Ouverte : se soulève avec un tintement, puis zoom vers la lettre ou le jeu.
+- Déjà vue : étincelle dorée et halo.
+- Le 24 : le sapin en gâteau, plus grand, étoile dorée.
 
 ## Mouvement
-Lent et délicat : persiennes 1,5 s, lumière qui s'allume, buée qui s'efface, tintement, zoom (View Transition) vers la lettre ou le jeu. Neige légère. « Réduire les animations » respecté.
-
-## Composants
-Boutons : principal bordeaux texte ivoire, secondaire contour bordeaux. Lettre : papier ivoire, ruban bordeaux en coin, scène en bandeau. Jeux : pièce ivoire sous la lampe.
+Lent : neige, lumières qui scintillent, friandise du jour, zoom (View Transition). Tintement synthétisé, coupable. « Réduire les animations » respecté.
