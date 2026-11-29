@@ -63,12 +63,15 @@
   modal.querySelector(".close").onclick = () => modal.close();
   modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
 
-  function show(d, { caption, message = "", image, link, color, icon = "heart" }) {
+  function show(d, { caption, message = "", image, link, color, icon = "heart", replay, fit }) {
+    const rp = modal.querySelector(".replay");
+    rp.hidden = !replay; rp.onclick = replay ? () => { modal.close(); replay(); } : null;
     const badge = modal.querySelector(".badge-day");
     badge.textContent = d;
     badge.style.background = color || "var(--purple)";
     const photo = modal.querySelector(".photo");
     photo.innerHTML = "";
+    photo.classList.toggle("fit-contain", fit === "contain");
     if (image) { const img = new Image(); img.src = image; img.alt = ""; photo.appendChild(img); }
     else photo.innerHTML = ICONS[icon];
     modal.querySelector(".caption").textContent = caption;
@@ -94,8 +97,13 @@
     lastDoor = el;
     opened.add(d); save([...opened]); updateHint();
     const reveal = () => show(d, {
-      caption: s.title || `Jour ${d}`, message: s.message, image: s.image, link: s.link,
+      caption: s.title || `Jour ${d}`, message: s.message, image: s.image, link: s.link, fit: s.imageFit,
       color: el.style.getPropertyValue("--c"),
+      replay: s.game ? () => {
+        try { localStorage.removeItem(`advent-game-${d}`); } catch {}
+        lastDoor = el; el.classList.add("open");
+        openGame(d, s.game, reveal);
+      } : null,
     });
     setTimeout(() => (s.game && window.GAMES?.[s.game.type] ? openGame(d, s.game, reveal) : reveal()), 750);
   }

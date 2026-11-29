@@ -252,3 +252,70 @@ window.GAMES.guessPhoto = (root, cfg, done, saveKey) => {
   render();
   if (!st.won) setTimeout(() => input.focus(), 50);
 };
+
+// Carte à gratter : on gratte la couche dorée au doigt ou à la souris.
+window.GAMES.scratchCard = (root, cfg, done, saveKey) => {
+  let won = false;
+  try { won = localStorage.getItem(saveKey) === "won"; } catch {}
+  root.innerHTML = `
+    <p class="sc-intro">${cfg.intro || "Gratte la carte"}</p>
+    <div class="sc-card">
+      <div class="sc-prize">
+        <img src="${cfg.image}" alt="">
+        <div>
+          <p class="sc-label">Tu as gagné</p>
+          <p class="sc-title">${cfg.prize}</p>
+          <p class="sc-detail">${cfg.detail || ""}</p>
+        </div>
+      </div>
+      <canvas class="sc-foil" aria-label="Zone à gratter"></canvas>
+    </div>
+    <p class="sc-progress" aria-live="polite"></p>`;
+  const card = root.querySelector(".sc-card"), cv = root.querySelector("canvas"), prog = root.querySelector(".sc-progress");
+  if (won) { cv.remove(); prog.textContent = "Carte grattée 🎉"; return; }
+
+  const ctx = cv.getContext("2d", { willReadFrequently: true });
+  const dpr = devicePixelRatio || 1;
+  function paint() {
+    const r = card.getBoundingClientRect();
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    const g = ctx.createLinearGradient(0, 0, cv.width, cv.height);
+    g.addColorStop(0, "#c9a24a"); g.addColorStop(.35, "#f6df8f"); g.addColorStop(.6, "#b98a2e"); g.addColorStop(1, "#ecd07a");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = "rgba(255,255,255,.18)";
+    for (let i = 0; i < 260; i++) ctx.fillRect(Math.random() * cv.width, Math.random() * cv.height, 2 * dpr, 2 * dpr);
+    ctx.fillStyle = "#5a3d0c"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = `700 ${20 * dpr}px Quicksand, sans-serif`;
+    ctx.fillText("✦ GRATTE ICI ✦", cv.width / 2, cv.height / 2);
+  }
+  requestAnimationFrame(paint);
+
+  let down = false, lastPt = null, moves = 0;
+  const pt = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr]; };
+  function scratch(p) {
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineWidth = 46 * dpr; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(...(lastPt || p)); ctx.lineTo(...p); ctx.stroke();
+    lastPt = p;
+    if (++moves % 8 === 0) measure();
+  }
+  function measure() {
+    const data = ctx.getImageData(0, 0, cv.width, cv.height).data;
+    let clear = 0, n = 0;
+    for (let i = 3; i < data.length; i += 4 * 16) { n++; if (data[i] === 0) clear++; }
+    const pct = clear / n;
+    prog.textContent = pct > .05 ? `${Math.min(100, Math.round(pct / .55 * 100))} %` : "";
+    if (pct > .55 && !won) win();
+  }
+  function win() {
+    won = true;
+    try { localStorage.setItem(saveKey, "won"); } catch {}
+    cv.classList.add("sc-gone");
+    prog.textContent = "Bravo ! 🎉";
+    window.fireworks?.(6000);
+    setTimeout(done, 2800);
+  }
+  cv.addEventListener("pointerdown", (e) => { down = true; lastPt = null; cv.setPointerCapture(e.pointerId); scratch(pt(e)); });
+  cv.addEventListener("pointermove", (e) => { if (down) scratch(pt(e)); });
+  ["pointerup", "pointercancel"].forEach((t) => cv.addEventListener(t, () => { down = false; measure(); }));
+};

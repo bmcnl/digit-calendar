@@ -40,7 +40,21 @@ window.SURPRISES = {
       answers: ["bruges", "brugge", "brugges", "brujas"],
     },
   },
-  3:  { title: "Jour 3", message: "Écris ton message ici." },
+  3: {
+    title: "Chef, une table pour deux !",
+    message: "Tu as gagné un dîner au restaurant avec moi. Choisis l'adresse, je m'occupe du reste. 🍷",
+    image: "photos/jour3-toque.jpg",
+    imageFit: "contain", // affiche la photo en entier (sans recadrage)
+    // Carte à gratter : texte du ticket gagnant
+    game: {
+      type: "scratchCard",
+      name: "Carte à gratter",
+      intro: "Gratte la carte pour découvrir ton lot",
+      prize: "Une invitation au restaurant",
+      detail: "Dîner pour deux · table réservée par ton chef préféré",
+      image: "photos/jour3-toque.jpg",
+    },
+  },
   4:  { title: "Jour 4", message: "Écris ton message ici." },
   5:  { title: "Jour 5", message: "Écris ton message ici." },
   6:  { title: "Jour 6", message: "Écris ton message ici." },
