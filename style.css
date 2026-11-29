@@ -21,7 +21,7 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; overflow-x: clip; }
-body { background: #171e3a; color: var(--ink); font: 400 16px/1.55 var(--ui); }
+body { background: #9a0e26; color: var(--ink); font: 400 16px/1.55 var(--ui); }
 body::after { content: ""; position: fixed; inset: 0; z-index: 30; pointer-events: none; background: var(--grain-soft); opacity: .35; mix-blend-mode: multiply; }
 [hidden] { display: none !important; }
 button { font-family: inherit; }
@@ -34,8 +34,8 @@ input { caret-color: var(--bord); }
 .wall { position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background:
     radial-gradient(circle at 8% 12%, #f3d27a 0 1.4px, transparent 2.4px), radial-gradient(circle at 22% 6%, #fff 0 1px, transparent 2px), radial-gradient(circle at 36% 16%, #f3d27a 0 1.4px, transparent 2.4px), radial-gradient(circle at 58% 5%, #fff 0 1px, transparent 2px), radial-gradient(circle at 74% 14%, #f3d27a 0 1.5px, transparent 2.5px), radial-gradient(circle at 90% 8%, #fff 0 1px, transparent 2px), radial-gradient(circle at 6% 38%, #fff 0 1px, transparent 2px), radial-gradient(circle at 94% 34%, #f3d27a 0 1.4px, transparent 2.4px), radial-gradient(circle at 12% 62%, #f3d27a 0 1.2px, transparent 2.2px), radial-gradient(circle at 91% 60%, #fff 0 1px, transparent 2px),
-    radial-gradient(ellipse 55% 30% at 18% 14%, rgba(86, 104, 170, .55), transparent 70%), radial-gradient(ellipse 50% 28% at 86% 30%, rgba(70, 88, 150, .5), transparent 70%), radial-gradient(ellipse 70% 30% at 40% 62%, rgba(44, 60, 118, .55), transparent 70%),
-    linear-gradient(#141b36, #1d2850 55%, #263262); }
+    radial-gradient(ellipse 55% 30% at 18% 14%, rgba(255, 140, 170, .4), transparent 70%), radial-gradient(ellipse 50% 28% at 86% 30%, rgba(255, 120, 150, .35), transparent 70%), radial-gradient(ellipse 70% 30% at 40% 62%, rgba(120, 8, 28, .45), transparent 70%),
+    linear-gradient(#9a0e26, #b8142f 55%, #d12a48); }
 .wall::after { content: ""; position: absolute; inset: 0; background: var(--brush) 0 0 / 300px 300px; mix-blend-mode: soft-light; opacity: .45; }
 #snow { position: fixed; inset: 0; pointer-events: none; z-index: 20; }
 
@@ -274,10 +274,8 @@ html.vt .letter { animation: none; }
 .pz-peek { all: unset; cursor: pointer; color: var(--bord); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .pz-peek:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .pz-stage { position: relative; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; }
-.pz-board { position: absolute; left: 0; top: 0; border-radius: 6px; background-color: #f4e6d4; background-image: var(--img); box-shadow: inset 0 0 0 2px var(--bord); }
-.pz-board::before { content: ""; position: absolute; inset: 0; background: rgba(255, 250, 240, .86); transition: opacity .4s; border-radius: 6px; }
-.pz-board.peek::before, .pz-won .pz-board::before { opacity: 0; }
-.pz-board::after { content: ""; position: absolute; inset: 0; border-radius: 6px; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(163, 24, 42, .28) calc(25% - 1px) 25%), repeating-linear-gradient(180deg, transparent 0 calc(33.333% - 1px), rgba(163, 24, 42, .28) calc(33.333% - 1px) 33.333%); }
+.pz-board { position: absolute; left: 0; top: 0; border-radius: 6px; background: #fff4f6; box-shadow: inset 0 0 0 2px var(--bord); }
+.pz-board::after { content: ""; position: absolute; inset: 0; border-radius: 6px; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--c) - 1px), rgba(196, 21, 47, .3) calc(100% / var(--c) - 1px) calc(100% / var(--c))), repeating-linear-gradient(180deg, transparent 0 calc(100% / var(--r) - 1px), rgba(196, 21, 47, .3) calc(100% / var(--r) - 1px) calc(100% / var(--r))); }
 .pz-tray { position: absolute; left: 0; right: 0; border-radius: 6px; background: repeating-linear-gradient(45deg, rgba(163, 24, 42, .05) 0 8px, transparent 8px 16px); }
 .pz-piece { position: absolute; z-index: 5; border-radius: 3px; cursor: grab; touch-action: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .8), 0 4px 10px rgba(58, 29, 42, .4); }
 .pz-piece.drag { cursor: grabbing; box-shadow: 0 0 0 1px #fff, 0 12px 22px rgba(58, 29, 42, .45); }
@@ -384,3 +382,7 @@ dialog.game { background: var(--grain-soft), radial-gradient(ellipse 80% 30% at 
 .gp-q { font-size: 20px; } .cw-lists h3 { font-size: 18px; } .sc-title { font-size: clamp(20px, 5.8vw, 25px); }
 .wu-q { font-size: clamp(20px, 5.8vw, 25px); } .wu-btn { font-size: 18px; } .wu-react { font-size: 15px; }
 .gate-sign { font-size: clamp(30px, 9vw, 40px); } .gp-ok { font-size: 19px; } .gp-print figcaption { font-size: 16px; } .pz-count { font-size: 16px; }
+
+.hint { color: #fff4e6; }
+.sound { background: rgba(255, 244, 230, .92); color: var(--bord); border-color: var(--pink); }
+.win.locked .w-glass { filter: saturate(.8) brightness(.85); }

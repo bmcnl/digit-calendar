@@ -84,13 +84,13 @@ window.SURPRISES = {
     title: "Puzzle terminé !",
     message: "Notre photo, remise en place pièce par pièce. 🤍",
     image: "photos/jour5.jpg",
-    // Puzzle : la photo est découpée en 12 pièces (4 × 3) qu'elle remet en place
+    // Puzzle : la photo est découpée en 30 pièces (6 × 5) qu'elle remet en place
     game: {
       type: "puzzle",
       name: "Le puzzle",
       image: "photos/jour5.jpg",
-      cols: 4,
-      rows: 3,
+      cols: 6,
+      rows: 5,
     },
   },
   6:  { title: "Jour 6", message: "Écris ton message ici." },

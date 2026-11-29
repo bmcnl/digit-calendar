@@ -401,14 +401,13 @@ window.GAMES.puzzle = (root, cfg, done, saveKey) => {
   const imgRatio = 0.75, bh = W * imgRatio, pH = bh / rows, pW = W / cols, GAP = 14;
   const stageH = bh + GAP + bh;
   root.innerHTML = `
-    <p class="pz-hint">Glisse chaque pièce à sa place. <button class="pz-peek" type="button">Voir la photo</button></p>
+    <p class="pz-hint">Glisse chaque pièce à sa place. À toi de deviner la photo.</p>
     <div class="pz-stage" style="width:${W}px;height:${stageH}px">
-      <div class="pz-board" style="width:${W}px;height:${bh}px;--img:url('${cfg.image}');background-size:${W}px ${bh}px"></div>
+      <div class="pz-board" style="width:${W}px;height:${bh}px;--c:${cols};--r:${rows}"></div>
       <div class="pz-tray" style="top:${bh + GAP}px;height:${bh}px"></div>
     </div>
     <p class="pz-count" aria-live="polite"></p>`;
   const stage = root.querySelector(".pz-stage"), board = root.querySelector(".pz-board"), count = root.querySelector(".pz-count");
-  root.querySelector(".pz-peek").addEventListener("click", () => { board.classList.add("peek"); setTimeout(() => board.classList.remove("peek"), 2200); });
 
   const order = [...Array(n).keys()].sort(() => Math.random() - 0.5);
   const pieces = [];
