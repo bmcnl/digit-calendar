@@ -112,7 +112,20 @@ window.SURPRISES = {
       ],
     },
   },
-  7:  { title: "Jour 7", message: "Écris ton message ici." },
+  7: {
+    title: "Au bout du fil, c'est moi",
+    message: "Tu as appelé la Hotline Amoureux. Elle est ouverte tous les jours, rappelle quand tu veux. 🤍",
+    // Hotline Amoureux : 3 vocaux (compliment, déclaration, blague). Dépose les fichiers dans le dossier audio/.
+    game: {
+      type: "hotline",
+      name: "Hotline Amoureux",
+      menu: [
+        { key: "1", label: "un compliment", audio: "audio/jour7-1.mp3" },
+        { key: "2", label: "une déclaration", audio: "audio/jour7-2.mp3" },
+        { key: "3", label: "une blague", audio: "audio/jour7-3.mp3" },
+      ],
+    },
+  },
   8:  { title: "Jour 8", message: "Écris ton message ici." },
   9:  { title: "Jour 9", message: "Écris ton message ici." },
   10: { title: "Jour 10", message: "Écris ton message ici." },

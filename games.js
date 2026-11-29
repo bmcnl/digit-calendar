@@ -510,3 +510,45 @@ window.GAMES.viet = (root, cfg, done) => {
   }
   learn();
 };
+
+// Hotline Amoureux : un téléphone, un clavier, un vocal par touche. Elle raccroche quand elle veut (après un message).
+window.GAMES.hotline = (root, cfg, done) => {
+  const menu = cfg.menu, heard = new Set();
+  let audio = null, ac = null;
+  const ring = () => {
+    try {
+      ac ||= new (window.AudioContext || window.webkitAudioContext)();
+      [0, .45].forEach((dt) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + dt; o.frequency.value = 440; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .35); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .4); });
+    } catch {}
+  };
+  const beep = () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.frequency.value = 880; g.gain.setValueAtTime(.08, t); g.gain.exponentialRampToValueAtTime(.0001, t + .12); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .13); } catch {} };
+  const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"];
+  root.innerHTML = `
+    <div class="hl-phone">
+      <div class="hl-screen"><p class="hl-title">Hotline Amoureux</p><p class="hl-status" aria-live="polite"></p><div class="hl-menu">${menu.map((m) => `<p><b>${m.key}</b> pour ${m.label}</p>`).join("")}</div></div>
+      <div class="hl-pad">${keys.map((k) => `<button class="hl-key${menu.some((m) => m.key === k) ? " hl-on" : ""}" type="button" data-k="${k}">${k}</button>`).join("")}</div>
+      <button class="hl-hang" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9c-3.3 0-6.3 1-8.5 2.6-.6.5-.7 1.400-.1 2l1.700 1.700c.5.5 1.200.5 1.700.1l2.200-1.700c.3-.3.5-.6.5-1v-1.300c1.500-.5 3.100-.5 4.600 0v1.300c0 .4.200.8.500 1l2.200 1.700c.5.4 1.200.4 1.700-.1l1.700-1.700c.6-.6.5-1.500-.1-2C18.300 10 15.300 9 12 9z"/></svg>Raccrocher</button>
+    </div>`;
+  const status = root.querySelector(".hl-status"), hang = root.querySelector(".hl-hang");
+  const say = (t) => { status.textContent = t; };
+  const stop = () => { if (audio) { audio.pause(); audio = null; } root.querySelectorAll(".hl-key").forEach((k) => k.classList.remove("hl-play")); };
+  const play = (m, keyEl) => {
+    stop(); heard.add(m.key); keyEl.classList.add("hl-play"); say(`Message ${m.key} : ${m.label}…`);
+    audio = new Audio(m.audio);
+    audio.addEventListener("ended", () => { heard.add(m.key); stop(); say("Tape 1, 2 ou 3 pour un autre message."); });
+    audio.addEventListener("error", () => { stop(); say("Le message arrive bientôt, rappelle plus tard."); });
+    audio.play().then(() => heard.add(m.key)).catch(() => {});
+  };
+  root.querySelectorAll(".hl-key").forEach((k) => k.addEventListener("click", () => {
+    beep();
+    const m = menu.find((x) => x.key === k.dataset.k);
+    if (m) play(m, k); else { stop(); say("Cette touche n'existe pas. Tape 1, 2 ou 3."); }
+  }));
+  hang.addEventListener("click", () => {
+    stop();
+    if (!heard.size) { say("Écoute au moins un message avant de raccrocher."); return; }
+    say("Au revoir, Bibiche."); setTimeout(done, 700);
+  });
+  say("Appel en cours…"); ring();
+  setTimeout(() => say("Bonjour, ici la Hotline Amoureux. Tape 1, 2 ou 3."), 1200);
+};
