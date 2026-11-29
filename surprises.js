@@ -37,6 +37,7 @@ window.SURPRISES = {
       name: "Devine la photo",
       image: "photos/jour2.jpg",
       question: "Où avons-nous pris cette photo ?",
+      reveal: "Bruges, Belgique",
       answers: ["bruges", "brugge", "brugges", "brujas"],
     },
   },

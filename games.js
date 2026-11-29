@@ -161,7 +161,7 @@ window.fireworks = (duration = 5000) => {
 
   const ctx = host.getContext("2d");
   const W = (host.width = innerWidth * devicePixelRatio), H = (host.height = innerHeight * devicePixelRatio);
-  const colors = ["#c4262e", "#e9b44c", "#2f8a4c", "#f2a7b3", "#ff4d5e", "#1f6b3a"];
+  const colors = ["#ffd77a", "#ff6b8a", "#7fd6ff", "#b6ffcf", "#ffffff", "#ffb347"];
   const rockets = [], sparks = [];
   const end = performance.now() + duration;
   let last = 0;
@@ -173,7 +173,7 @@ window.fireworks = (duration = 5000) => {
     const n = 60 + ((Math.random() * 40) | 0);
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2, sp = (Math.random() * .6 + .6) * devicePixelRatio * 4.5;
-      sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: Math.random() < .2 ? "#e9b44c" : r.c });
+      sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: Math.random() < .2 ? "#ffffff" : r.c });
     }
   }
   function frame(t) {
@@ -202,9 +202,9 @@ window.fireworks = (duration = 5000) => {
   requestAnimationFrame(frame);
 };
 
-// Devine la photo : la photo floue se précise à chaque essai raté, avec un indice.
+// Devine la photo : l'épreuve se « développe » à chaque erreur (moins floue, moins sépia, plus lumineuse).
 window.GAMES.guessPhoto = (root, cfg, done, saveKey) => {
-  const norm = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+  const norm = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
   const answers = cfg.answers.map(norm);
   const hints = cfg.hints || [];
   let st = { tries: 0, won: false };
@@ -212,7 +212,14 @@ window.GAMES.guessPhoto = (root, cfg, done, saveKey) => {
   const persist = () => { try { localStorage.setItem(saveKey, JSON.stringify(st)); } catch {} };
 
   root.innerHTML = `
-    <div class="gp-photo"><img src="${cfg.image}" alt="Photo mystère"></div>
+    <div class="gp-wall">
+      <i class="gp-string"></i>
+      <figure class="gp-print">
+        <span class="gp-pin gp-pin-l"></span><span class="gp-pin gp-pin-r"></span>
+        <div class="gp-photo"><img src="${cfg.image}" alt="Photo mystère"></div>
+        <figcaption>Photo mystère</figcaption>
+      </figure>
+    </div>
     <p class="gp-q">${cfg.question}</p>
     <form class="gp-form">
       <input id="gp-input" type="text" autocomplete="off" placeholder="Ta réponse…" aria-label="Ta réponse">
@@ -221,16 +228,17 @@ window.GAMES.guessPhoto = (root, cfg, done, saveKey) => {
     <p class="gp-feedback" aria-live="polite"></p>
     <ul class="gp-hints"></ul>`;
   const img = root.querySelector("img"), fb = root.querySelector(".gp-feedback"), list = root.querySelector(".gp-hints");
-  const form = root.querySelector("form"), input = root.querySelector("input");
+  const form = root.querySelector("form"), input = root.querySelector("input"), cap = root.querySelector("figcaption");
 
   function render() {
-    const blur = st.won ? 0 : Math.max(1, Math.round(28 * Math.pow(0.72, st.tries)));
-    img.style.filter = `blur(${blur}px)`;
-    list.innerHTML = hints.slice(0, st.tries).map((h, i) => `<li><b>Indice ${i + 1}</b> ${h}</li>`).join("");
+    const t = st.tries;
+    img.style.filter = st.won ? "none" : `blur(${Math.max(1, Math.round(28 * Math.pow(0.72, t)))}px) sepia(${Math.max(0, 0.9 - t * 0.12).toFixed(2)}) brightness(${Math.min(1, 0.62 + t * 0.07).toFixed(2)})`;
+    list.innerHTML = hints.slice(0, t).map((h, i) => `<li><b>Indice ${i + 1}</b> ${h}</li>`).join("");
     if (st.won) {
       form.hidden = true;
       fb.className = "gp-feedback gp-ok";
-      fb.textContent = "Bravo, c'est bien Bruges !";
+      fb.textContent = "Bravo, tu as trouvé !";
+      cap.textContent = cfg.reveal || "Trouvé";
     }
   }
   form.addEventListener("submit", (e) => {
@@ -250,39 +258,70 @@ window.GAMES.guessPhoto = (root, cfg, done, saveKey) => {
     }
   });
   render();
-  if (!st.won) setTimeout(() => input.focus(), 50);
+  if (!st.won) setTimeout(() => input.focus({ preventScroll: true }), 50);
 };
 
-// Carte à gratter : on gratte la couche rouge au doigt ou à la souris.
+// Carte à gratter : un bon doré à gratter au doigt ou à la souris, avec des paillettes qui s'envolent.
 window.GAMES.scratchCard = (root, cfg, done, saveKey) => {
   let won = false;
   try { won = localStorage.getItem(saveKey) === "won"; } catch {}
   root.innerHTML = `
-    <div class="sc-ticket">
-      <div class="sc-face">
-        <p class="sc-kicker">${cfg.kicker || "Bon pour"}</p>
-        <p class="sc-title">${cfg.prize}</p>
-        <p class="sc-note">${cfg.detail || ""}</p>
+    <div class="sc-table">
+      <div class="sc-ticket">
+        <div class="sc-stub">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M15 6v14a4 4 0 0 0 4 4h0M19 6v14M23 6v14a4 4 0 0 1-4 4v18M33 6c-5 4-6 12-3 18h3v18"/></svg>
+          <span>Table pour deux</span>
+        </div>
+        <div class="sc-face">
+          <p class="sc-kicker">${cfg.kicker || "Bon pour"}</p>
+          <p class="sc-title">${cfg.prize}</p>
+          <p class="sc-note">${cfg.detail || ""}</p>
+        </div>
+        <canvas class="sc-foil" aria-label="Zone à gratter"></canvas>
+        <i class="sc-shine"></i>
+        <canvas class="sc-fx"></canvas>
       </div>
-      <canvas class="sc-foil" aria-label="Zone à gratter"></canvas>
     </div>
     <p class="sc-hint" aria-live="polite">Gratte avec le doigt ou la souris.</p>`;
-  const card = root.querySelector(".sc-ticket"), cv = root.querySelector("canvas"), hint = root.querySelector(".sc-hint");
-  if (won) { cv.remove(); hint.textContent = "Déjà gratté."; return; }
+  const card = root.querySelector(".sc-ticket"), cv = root.querySelector(".sc-foil"), fx = root.querySelector(".sc-fx"), hint = root.querySelector(".sc-hint");
+  if (won) { cv.remove(); fx.remove(); card.classList.add("cleared"); hint.textContent = "Déjà gratté."; return; }
 
   const ctx = cv.getContext("2d", { willReadFrequently: true });
+  const fctx = fx.getContext("2d");
   const dpr = devicePixelRatio || 1;
   function paint() {
     const r = card.getBoundingClientRect();
-    cv.width = r.width * dpr; cv.height = r.height * dpr;
-    ctx.fillStyle = "#b8232b"; ctx.fillRect(0, 0, cv.width, cv.height);
+    cv.width = fx.width = r.width * dpr; cv.height = fx.height = r.height * dpr;
+    const g = ctx.createLinearGradient(0, 0, cv.width, cv.height);
+    g.addColorStop(0, "#b8862b"); g.addColorStop(.28, "#f6de8a"); g.addColorStop(.5, "#c99a35"); g.addColorStop(.75, "#f3d77c"); g.addColorStop(1, "#a87822");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
+    for (let i = 0; i < 420; i++) { ctx.fillStyle = `rgba(255,255,255,${Math.random() * .4})`; ctx.fillRect(Math.random() * cv.width, Math.random() * cv.height, 1.5 * dpr, 1.5 * dpr); }
     ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 2 * dpr;
-    for (let x = -cv.height; x < cv.width; x += 14 * dpr) { ctx.beginPath(); ctx.moveTo(x, cv.height); ctx.lineTo(x + cv.height, 0); ctx.stroke(); }
-    ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.font = `700 ${22 * dpr}px Quicksand, sans-serif`;
-    ctx.fillText("Gratte ici", cv.width / 2, cv.height / 2);
+    for (let x = -cv.height; x < cv.width; x += 16 * dpr) { ctx.beginPath(); ctx.moveTo(x, cv.height); ctx.lineTo(x + cv.height, 0); ctx.stroke(); }
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = `700 ${24 * dpr}px Quicksand, sans-serif`;
+    ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.fillText("Gratte ici", cv.width / 2, cv.height / 2 + 2 * dpr);
+    ctx.fillStyle = "#6b4a10"; ctx.fillText("Gratte ici", cv.width / 2, cv.height / 2);
   }
   requestAnimationFrame(paint);
+
+  // Paillettes dorées qui retombent
+  let flakes = [], loop = false;
+  function flakeLoop() {
+    fctx.clearRect(0, 0, fx.width, fx.height);
+    for (let i = flakes.length - 1; i >= 0; i--) {
+      const f = flakes[i];
+      f.x += f.vx; f.y += f.vy; f.vy += .22 * dpr; f.l -= .025;
+      if (f.l <= 0) { flakes.splice(i, 1); continue; }
+      fctx.globalAlpha = f.l; fctx.fillStyle = f.c; fctx.fillRect(f.x, f.y, f.s, f.s);
+    }
+    fctx.globalAlpha = 1;
+    if (flakes.length) requestAnimationFrame(flakeLoop); else loop = false;
+  }
+  function spawn(p) {
+    for (let i = 0; i < 3; i++) flakes.push({ x: p[0], y: p[1], vx: (Math.random() - .5) * 4 * dpr, vy: -Math.random() * 3.5 * dpr, l: 1, s: (1.5 + Math.random() * 2.5) * dpr, c: Math.random() < .5 ? "#f6de8a" : "#c99a35" });
+    if (!loop) { loop = true; requestAnimationFrame(flakeLoop); }
+  }
 
   let down = false, lastPt = null, moves = 0;
   const pt = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr]; };
@@ -290,7 +329,7 @@ window.GAMES.scratchCard = (root, cfg, done, saveKey) => {
     ctx.globalCompositeOperation = "destination-out"; ctx.strokeStyle = "#000";
     ctx.lineWidth = 46 * dpr; ctx.lineCap = "round"; ctx.lineJoin = "round";
     ctx.beginPath(); ctx.moveTo(...(lastPt || p)); ctx.lineTo(...p); ctx.stroke();
-    lastPt = p;
+    lastPt = p; spawn(p);
     if (++moves % 8 === 0) measure();
   }
   function measure() {
@@ -302,7 +341,7 @@ window.GAMES.scratchCard = (root, cfg, done, saveKey) => {
   function win() {
     won = true;
     try { localStorage.setItem(saveKey, "won"); } catch {}
-    cv.classList.add("sc-gone");
+    cv.classList.add("sc-gone"); card.classList.add("cleared");
     hint.textContent = "Gagné !";
     window.fireworks?.(6000);
     setTimeout(done, 2800);

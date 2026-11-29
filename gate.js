@@ -54,7 +54,7 @@
   const fl = Array.from({ length: 80 }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 2 + .6 }));
   (function loop() {
     if (gate.hidden) return;
-    ctx.clearRect(0, 0, c.width, c.height); ctx.fillStyle = "rgba(196,38,46,.22)";
+    ctx.clearRect(0, 0, c.width, c.height); ctx.fillStyle = "rgba(255,255,255,.85)";
     for (const f of fl) { f.y = (f.y + .5) % c.height; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill(); }
     requestAnimationFrame(loop);
   })();
