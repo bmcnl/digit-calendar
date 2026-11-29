@@ -1,6 +1,6 @@
 // 🔑 Mot de passe : empreinte SHA-256 du mot de passe (le mot de passe lui-même n'apparaît pas).
-// Pour le générer : https://emn178.github.io/online-tools/sha256.html  (mot de passe actuel : "noel")
-window.PASSWORD_SHA256 = "1f52f85774b71b2e058195d7da19946327faafd980c0b686dee20c10ca358d8e";
+// Pour le générer : https://emn178.github.io/online-tools/sha256.html
+window.PASSWORD_SHA256 = "e3ec711b236d119920e4639aa8edda73efb20892e3c80bc85a37feaf5b56ac47";
 
 // ⏰ Ouverture : 1er décembre à 8h (heure locale). Chaque fenêtre se débloque à 8h le jour J.
 window.OPEN_HOUR = 8;
