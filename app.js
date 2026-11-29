@@ -1,6 +1,6 @@
 (() => {
   // Ajoute ?test ou #test à l'URL pour débloquer toutes les fenêtres (pratique pour vérifier).
-  const TEST = new URLSearchParams(location.search).has("test") || location.hash === "#test";
+  const TEST = new URLSearchParams(location.search).has("test") || location.hash === "#test" || window.UNLOCK_ALL === true;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const now = new Date();
   const isDecember = now.getMonth() === 11;

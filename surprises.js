@@ -5,6 +5,9 @@ window.PASSWORD_SHA256 = "e3ec711b236d119920e4639aa8edda73efb20892e3c80bc85a37fe
 // ⏳ Compte à rebours avant le 1er décembre 8h : mets true avant la mise en ligne (désactivé pour le moment).
 window.COUNTDOWN = false;
 
+// 🔓 Test : true = toutes les fenêtres sont ouvertes, sans attendre leur date. Mets false avant la mise en ligne.
+window.UNLOCK_ALL = true;
+
 // ⏰ Ouverture : 1er décembre à 8h (heure locale). Chaque fenêtre se débloque à 8h le jour J.
 window.OPEN_HOUR = 8;
 
