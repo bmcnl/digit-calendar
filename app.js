@@ -24,7 +24,7 @@
     tree: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l5 7h-2.5l4 6h-3l3.5 5h-14L8.5 15h-3l4-6H7z"/></svg>',
   };
   const iconNames = Object.keys(ICONS);
-  const COLORS = ["--pink", "--red", "--green", "--purple", "--teal", "--gold"];
+  const COLORS = [["--red", "#fff"], ["--green", "#fff"], ["--card", "var(--red)"], ["--pink", "#fff"]];
 
   // Ordre mélangé, comme sur un vrai calendrier
   const order = [1, 15, 9, 22, 19, 3, 12, 6, 10, 24, 17, 4, 14, 7, 20, 11, 2, 18, 5, 23, 8, 13, 21, 16];
@@ -33,7 +33,8 @@
     const b = document.createElement("button");
     b.className = "door";
     b.dataset.day = d;
-    b.style.setProperty("--c", `var(${COLORS[i % COLORS.length]})`);
+    const [bg, fg] = COLORS[i % COLORS.length];
+    b.style.setProperty("--c", `var(${bg})`); b.style.setProperty("--fg", fg);
     const icon = ICONS[iconNames[(d * 5) % iconNames.length]];
     b.setAttribute("aria-label", `Porte ${d}`);
     b.innerHTML = `<span class="inside">${ICONS.heart}</span>
@@ -68,14 +69,14 @@
     rp.hidden = !replay; rp.onclick = replay ? () => { modal.close(); replay(); } : null;
     const badge = modal.querySelector(".badge-day");
     badge.textContent = d;
-    badge.style.background = color || "var(--purple)";
+    
     const photo = modal.querySelector(".photo");
     photo.innerHTML = "";
     photo.classList.toggle("fit-contain", fit === "contain");
     if (image) { const img = new Image(); img.src = image; img.alt = ""; photo.appendChild(img); }
     else photo.innerHTML = ICONS[icon];
     modal.querySelector(".caption").textContent = caption;
-    modal.querySelector(".day-label").textContent = `${d} décembre`;
+    modal.querySelector(".day-label .priority").textContent = `${d} décembre`;
     modal.querySelector(".msg").textContent = message;
     const a = modal.querySelector(".link");
     a.hidden = !link; if (link) a.href = link;
@@ -140,7 +141,7 @@
   }
   function tick() {
     ctx.clearRect(0, 0, c.width, c.height);
-    ctx.fillStyle = "rgba(255,255,255,.85)";
+    ctx.fillStyle = "rgba(196,38,46,.22)";
     for (const f of flakes) {
       f.y += f.s; f.w += .01; f.x += Math.sin(f.w) * .3;
       if (f.y > c.height) { f.y = -4; f.x = Math.random() * c.width; }

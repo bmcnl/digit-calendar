@@ -161,7 +161,7 @@ window.fireworks = (duration = 5000) => {
 
   const ctx = host.getContext("2d");
   const W = (host.width = innerWidth * devicePixelRatio), H = (host.height = innerHeight * devicePixelRatio);
-  const colors = ["#ff5b8d", "#ffd77a", "#7ef0c0", "#8f7bff", "#ff8a4c", "#ffffff"];
+  const colors = ["#c4262e", "#e9b44c", "#2f8a4c", "#f2a7b3", "#ff4d5e", "#1f6b3a"];
   const rockets = [], sparks = [];
   const end = performance.now() + duration;
   let last = 0;
@@ -173,14 +173,14 @@ window.fireworks = (duration = 5000) => {
     const n = 60 + ((Math.random() * 40) | 0);
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2, sp = (Math.random() * .6 + .6) * devicePixelRatio * 4.5;
-      sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: Math.random() < .2 ? "#fff" : r.c });
+      sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: Math.random() < .2 ? "#e9b44c" : r.c });
     }
   }
   function frame(t) {
     ctx.globalCompositeOperation = "destination-out";
     ctx.fillStyle = "rgba(0,0,0,.22)";
     ctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = "source-over";
     if (t < end && t - last > 380) { launch(); if (Math.random() < .5) launch(); last = t; }
     for (let i = rockets.length - 1; i >= 0; i--) {
       const r = rockets[i];
