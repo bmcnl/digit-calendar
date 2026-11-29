@@ -342,8 +342,7 @@ window.GAMES.scratchCard = (root, cfg, done, saveKey) => {
     try { localStorage.setItem(saveKey, "won"); } catch {}
     cv.classList.add("sc-gone"); card.classList.add("cleared");
     hint.textContent = "Gagné !";
-    window.fireworks?.(6000);
-    setTimeout(done, 2800);
+    setTimeout(done, 1600);
   }
   cv.addEventListener("pointerdown", (e) => { down = true; lastPt = null; cv.setPointerCapture(e.pointerId); scratch(pt(e)); });
   cv.addEventListener("pointermove", (e) => { if (down) scratch(pt(e)); });
