@@ -460,3 +460,22 @@ html.vt .letter { animation: none; }
 .bokeh { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
 .bokeh i { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255, 238, 186, .95), rgba(255, 214, 130, .5) 55%, transparent 72%); filter: blur(1.2px); animation: bulb 3.2s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { .robin svg, .bokeh i { animation: none; } }
+
+/* ================= Brique et rouge chaud (références du 29 nov.) ================= */
+:root {
+  --ice: #cf7a62; --ice-2: #b9604f; --ice-3: #8c3f39; --ice-ink: #6a2c2e; --ice-hi: #f7e6d3;
+  --bricks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cg fill='none' stroke='%23fbe9d6' stroke-opacity='.32' stroke-width='1.6'%3E%3Cpath d='M0 14H56M0 27H56M28 0V14M0 14V28M56 14V28'/%3E%3C/g%3E%3Crect x='2' y='2' width='24' height='10' fill='%23e8947a' opacity='.25'/%3E%3Crect x='30' y='16' width='24' height='10' fill='%23a64a40' opacity='.25'/%3E%3C/svg%3E");
+}
+.sky { background: linear-gradient(180deg, #140f2e 0%, #2d1f55 55%, #74385a 88%, #c2685f 100%); }
+.floor, .ground, .f5 { background-image: var(--brush), var(--bricks), radial-gradient(ellipse 60% 80% at 50% 40%, rgba(255, 214, 150, .2), transparent 75%), linear-gradient(180deg, var(--ice), var(--ice-2)); background-size: 300px 300px, 56px 28px, auto, auto; background-blend-mode: soft-light, normal, normal, normal; }
+.mansard::before { background: repeating-linear-gradient(90deg, transparent 0 24px, rgba(255,255,255,.08) 24px 25px), linear-gradient(180deg, #4d4063, #352c48); }
+.chimneys i { background: var(--bricks), linear-gradient(90deg, #c9705a, #a4493f); box-shadow: inset 0 0 0 1px var(--ice-ink); }
+.floor.balcony::before { background: linear-gradient(#fff, #fff) 0 0 / 100% 5px no-repeat, repeating-linear-gradient(90deg, transparent 0 6px, #f7e6d3 6px 11px, transparent 11px 14px) 0 5px / 100% 22px no-repeat, linear-gradient(var(--ice-hi), var(--ice-hi)) 0 27px / 100% 3px no-repeat; }
+.f3 .slot::after, .f4 .slot::after { background: repeating-linear-gradient(90deg, transparent 0 4px, #f7e6d3 4px 7px) 0 0 / 100% 16px no-repeat, linear-gradient(#fff, #fff) 0 0 / 100% 3px no-repeat; }
+.ground { background-image: var(--brush), var(--bricks), linear-gradient(180deg, #a8323f, #7d2230); }
+.shop { background: linear-gradient(180deg, #b23a46, #8a2634); box-shadow: inset 0 0 0 2px var(--ice-hi); }
+.fascia { color: #fbeed8; border-bottom-color: rgba(251, 238, 216, .6); }
+.porte-arch { background: linear-gradient(90deg, #7a1d2b 49%, #5e1520 49% 51%, #7a1d2b 51%); box-shadow: inset 0 0 0 1px var(--ice-hi), 0 0 0 6px #f0d9bd, 0 0 0 8px var(--ice-3); }
+.awning { background: repeating-linear-gradient(90deg, #f7e6d3 0 14px, #b3262e 14px 28px); }
+.cornice { background: linear-gradient(180deg, #fff, var(--ice-hi) 40%, #e3c3a6); }
+.win.locked .w-dark { background: linear-gradient(180deg, rgba(255, 190, 120, .1), rgba(70, 25, 45, .5)); }

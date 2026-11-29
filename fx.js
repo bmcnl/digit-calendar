@@ -40,8 +40,8 @@
     }
     svg.innerHTML = out;
   }
-  roofs("city-far", 7, "#1a2257", 0.3, 210);
-  roofs("city-near", 19, "#0e1440", 0.24, 170);
+  roofs("city-far", 7, "#2f2152", 0.3, 210);
+  roofs("city-near", 19, "#1c1438", 0.24, 170);
 
   const root = document.documentElement;
   if (!reduced) {

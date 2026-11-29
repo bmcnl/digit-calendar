@@ -94,8 +94,8 @@
 
   const TREE = `<svg class="tree-svg" viewBox="0 0 90 150" aria-hidden="true">${ink(`
     <path d="M38 132h14v12H38z" fill="${K.brown}"/><path d="M30 138h30l-3 10H33z" fill="${K.bord}"/><path d="M30 142h30" stroke="${K.gold}" fill="none"/>
-    <path d="M45 14 70 50H58l22 34H64l24 40H2l24-40H10l22-34H20z" fill="#5f8fa6"/>
-    <path d="M45 14 58 50h-8l14 34h-10l16 40H45z" fill="#d9ecf5" opacity=".55"/>
+    <path d="M45 14 70 50H58l22 34H64l24 40H2l24-40H10l22-34H20z" fill="#2f6a4d"/>
+    <path d="M45 14 58 50h-8l14 34h-10l16 40H45z" fill="#cfe8dc" opacity=".55"/>
     <path d="M24 50q21 10 42-2M16 84q29 14 58-2M10 118q35 14 70-2" fill="none" stroke="${K.gold2}" stroke-width="1.4"/>`)}
     <path d="M45 3l3 7 7 .6-5.4 4.6 1.7 7L45 18.4 38.7 22.2l1.7-7L35 10.6l7-.6z" fill="${K.gold2}" stroke="${K.ink}" stroke-width=".8"/>
     ${[[34, 44, K.red], [56, 40, K.gold], [28, 72, K.gold], [62, 76, K.red], [44, 66, K.rose], [20, 108, K.red], [42, 102, K.gold], [70, 108, K.rose], [56, 96, K.red], [32, 92, K.rose]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="${c}" stroke="${K.ink}" stroke-width=".7"/><circle cx="${x - 1.2}" cy="${y - 1.2}" r="1" fill="#fff" opacity=".7"/>`).join("")}
