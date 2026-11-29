@@ -135,6 +135,17 @@
   ground.querySelector(".cafe").insertAdjacentHTML("beforeend", `<i class="deco deco-cafe"></i>`);
   ground.querySelector(".shop").insertAdjacentHTML("beforeend", `<i class="deco deco-shop"></i>`);
   document.querySelector(".pavement").insertAdjacentHTML("beforeend", `<i class="xmas-tree">${D.TREE}</i>`);
+  building.querySelector(".roof").insertAdjacentHTML("beforeend", `<i class="robin robin-a">${D.ROBIN}</i><i class="robin robin-c">${D.ROBIN}</i>`);
+  const pav = document.querySelector(".pavement");
+  pav.insertAdjacentHTML("beforeend", `<i class="robin robin-b">${D.ROBIN}</i><div class="chalk"><span>Une fenêtre<br>par jour</span></div>`);
+  // Lumières floues, comme une guirlande vue de près sur un arbre
+  const bokeh = document.createElement("div");
+  bokeh.className = "bokeh"; bokeh.setAttribute("aria-hidden", "true");
+  bokeh.innerHTML = Array.from({ length: 16 }, (_, i) => {
+    const left = i % 2 ? 100 - Math.random() * 7 : Math.random() * 7, size = 14 + Math.random() * 20;
+    return `<i style="left:${left.toFixed(1)}%;top:${(4 + (i * 6.1) % 90).toFixed(1)}%;width:${size.toFixed(0)}px;height:${size.toFixed(0)}px;animation-delay:${(Math.random() * 3).toFixed(1)}s"></i>`;
+  }).join("");
+  document.body.appendChild(bokeh);
   // Les guirlandes sont dessinées à la largeur réelle de l'écran
   function dress() {
     const w = building.clientWidth, put = (sel, svg) => building.querySelectorAll(sel).forEach((el) => { el.innerHTML = svg; });

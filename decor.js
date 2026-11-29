@@ -1,7 +1,7 @@
 // Les décorations de Noël de la façade, dessinées au trait fin comme dans les livres illustrés d'autrefois :
 // guirlandes de sapin, guirlandes lumineuses, couronnes, jardinières, grand sapin, Père Noël et lutins.
 (() => {
-  const K = { ink: "#2b2540", red: "#b3262e", bord: "#7b2232", sapin: "#2f5a47", sapin2: "#3d6e56", gold: "#c9a35a", gold2: "#e7c98a", skin: "#f1c9a5", snow: "#fff", rose: "#e3b5b8", brown: "#8a6a45" };
+  const K = { ink: "#7a4352", red: "#b3262e", bord: "#7b2232", sapin: "#2f5a47", sapin2: "#3d6e56", gold: "#c9a35a", gold2: "#e7c98a", skin: "#f1c9a5", snow: "#fff", rose: "#e3b5b8", brown: "#8a6a45" };
   const BULBS = ["#ffd27a", "#ff7b6b", "#ffe9b0", "#9fe0b0", "#ffd27a", "#ffb3c1"];
   const ink = (s) => `<g stroke="${K.ink}" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">${s}</g>`;
 
@@ -101,5 +101,14 @@
     ${[[34, 44, K.red], [56, 40, K.gold], [28, 72, K.gold], [62, 76, K.red], [44, 66, K.rose], [20, 108, K.red], [42, 102, K.gold], [70, 108, K.rose], [56, 96, K.red], [32, 92, K.rose]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="${c}" stroke="${K.ink}" stroke-width=".7"/><circle cx="${x - 1.2}" cy="${y - 1.2}" r="1" fill="#fff" opacity=".7"/>`).join("")}
     ${[[38, 30], [52, 56], [24, 60], [66, 64], [36, 84], [58, 86], [16, 96], [74, 98], [28, 120], [50, 116], [66, 122], [40, 54]].map(([x, y], i) => `<circle class="bulb" style="--d:${(i * .37 % 2).toFixed(2)}s" cx="${x}" cy="${y}" r="2" fill="${BULBS[i % BULBS.length]}"/>`).join("")}</svg>`;
 
-  window.DECOR = { lights, garland, WREATH, box, SANTA, elf, TREE };
+  const ROBIN = `<svg class="robin-svg" viewBox="0 0 34 30" aria-hidden="true">${ink(`
+    <path d="M26 20q9 2 8 8-7 0-12-4z" fill="#7a5a44"/>
+    <path d="M6 12c0-7 6-10 12-9 6 1 9 6 9 12 0 7-5 11-11 11S6 20 6 12z" fill="#8b6a52"/>
+    <path d="M7 14c2-3 6-3 8 0 2 4 0 11-5 11-3-1-5-5-3-11z" fill="#e0623f"/>
+    <path d="M10 13q6 8 14 2" fill="none" stroke="#e8ccae" stroke-width="1.2"/>
+    <path d="M3 13l5-2-1 4z" fill="#3a2a22"/>
+    <path d="M12 23v6M17 23v6" stroke="#3a2a22" stroke-width="1.2" fill="none"/>`)}
+    <circle cx="10.5" cy="9.6" r="1.1" fill="#2b1d17"/><circle cx="10.9" cy="9.3" r=".35" fill="#fff"/></svg>`;
+
+  window.DECOR = { ROBIN, lights, garland, WREATH, box, SANTA, elf, TREE };
 })();

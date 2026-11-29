@@ -2,7 +2,7 @@
 // Cases 1 à 7 et 24 : scènes définitives. Cases 8 à 23 : « toits sous la neige » en attendant leur scène.
 // Les dégradés #dusk, #glow et #warm sont définis une fois dans index.html.
 (() => {
-  const C = { ink: "#2b2540", night: "#1d2747", night2: "#2c3a66", cream: "#f2e8d5", ivory: "#fbf6ea", stone: "#d9ccb2",
+  const C = { ink: "#7a4352", night: "#1d2747", night2: "#2c3a66", cream: "#f2e8d5", ivory: "#fbf6ea", stone: "#d9ccb2",
     gold: "#c9a35a", gold2: "#e7c98a", light: "#f6d38c", bord: "#7b2232", rose: "#e3b5b8", sapin: "#2f5a47", snow: "#f4f6fb", brown: "#6a4a35" };
   const line = (inner) => `<g stroke="${C.ink}" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">${inner}</g>`;
   const flakes = (pts) => pts.map(([x, y, r]) => `<circle class="fl" cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".85"/>`).join("");
