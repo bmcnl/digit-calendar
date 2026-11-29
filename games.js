@@ -356,7 +356,7 @@ window.GAMES.whoOfUs = (root, cfg, done, saveKey) => {
   let answers = [];
   try { answers = JSON.parse(localStorage.getItem(saveKey)) || []; } catch {}
   const persist = () => { try { localStorage.setItem(saveKey, JSON.stringify(answers)); } catch {} };
-  const REACT = { toi: "Toi, vraiment ?", moi: "Moi, ça se tient.", nous: "Nous deux, évidemment." };
+  const REACT = { toi: ["Toi, vraiment ? Elle va en entendre parler.", "Noté. Je ne dis rien.", "Aïe. C'est dit."], moi: ["Moi ? Bon… ça se tient.", "J'assume. À moitié.", "Tu m'as démasqué."], nous: ["Nous deux, évidemment.", "Les deux. Quelle équipe.", "Match nul, ça arrange tout le monde."] };
 
   function ask() {
     const n = answers.length;
@@ -370,7 +370,7 @@ window.GAMES.whoOfUs = (root, cfg, done, saveKey) => {
     root.querySelectorAll(".wu-btn").forEach((b) => b.addEventListener("click", () => {
       root.querySelectorAll(".wu-btn").forEach((x) => { x.disabled = true; });
       b.classList.add("picked");
-      root.querySelector(".wu-react").textContent = REACT[b.dataset.k];
+      const rs = REACT[b.dataset.k]; root.querySelector(".wu-react").textContent = rs[answers.length % rs.length];
       answers.push(b.dataset.k); persist();
       setTimeout(ask, 800);
     }));

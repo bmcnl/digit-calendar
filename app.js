@@ -1,11 +1,11 @@
 (() => {
-  // #test dans l'URL, ou UNLOCK_ALL = true dans surprises.js : toutes les friandises sont ouvrables.
+  // #test dans l'URL, ou UNLOCK_ALL = true dans surprises.js : toutes les fenêtres sont ouvrables.
   const TEST = new URLSearchParams(location.search).has("test") || location.hash === "#test" || window.UNLOCK_ALL === true;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const now = new Date();
   const isDecember = now.getMonth() === 11;
   const H = window.OPEN_HOUR ?? 8;
-  // Avant l'heure d'ouverture, la friandise du jour reste voilée
+  // Avant l'heure d'ouverture, la fenêtre du jour reste voilée
   const todayNum = isDecember ? now.getDate() - (now.getHours() < H ? 1 : 0) : 0;
   const unlocked = (d) => TEST || (isDecember && d <= todayNum);
 
@@ -48,7 +48,7 @@
     } catch {}
   }
 
-  // La friandise ouverte grandit jusqu'à devenir la lettre ou la pièce du jeu (View Transitions).
+  // La fenêtre ouverte grandit jusqu'à devenir la lettre ou la pièce du jeu (View Transitions).
   // shortcut: sans View Transitions (navigateurs anciens), on garde l'ouverture simple sans zoom.
   const canVT = !reduced && typeof document.startViewTransition === "function";
   const frameOf = (el) => el?.querySelector(".w-glass");
@@ -60,31 +60,23 @@
     vt.finished.catch(() => {}).finally(() => { to.style.viewTransitionName = ""; root.classList.remove("vt"); });
   }
 
-  // ---------- La devanture : 12 friandises dans chaque vitrine ----------
+  // ---------- L'immeuble : 6 lucarnes + 3 étages de 6 fenêtres ----------
   const shop = document.getElementById("shop");
   shop.innerHTML = window.SHOP_SVG();
-  const bokeh = document.createElement("div");
-  bokeh.className = "bokeh"; bokeh.setAttribute("aria-hidden", "true");
-  const lights = [];
-  for (let i = 0; i < 9; i++) lights.push([6 + i * 5.2, 1.5 + (i % 3) * 2.6]);
-  for (let i = 0; i < 11; i++) lights.push([1 + (i % 2) * 3.4, 12 + i * 6.6]);
-  bokeh.innerHTML = lights.map(([x, y], i) => `<i style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--s:${(16 + (i * 7) % 15)}px;animation-delay:${((i * .37) % 3).toFixed(1)}s"></i>`).join("");
-  shop.appendChild(bokeh);
-
-  const GRID = { x: [24, 244], y0: 166, cw: 44, ch: 56 };
+  const G = window.WIN_GRID;
   const treats = {};
-  function makeTreat(d) {
-    const k = d - 1, win = k < 12 ? 0 : 1, i = k % 12, col = i % 3, row = Math.floor(i / 3);
-    const x = GRID.x[win] + col * GRID.cw, y = GRID.y0 + row * GRID.ch;
+  function makeWin(d) {
+    const k = d - 1, fl = Math.floor(k / 6), col = k % 6, F = G.floors[fl];
+    const x = G.x0 + G.pitch * col + F.dx, y = F.y;
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "treat";
+    b.className = "win";
     b.dataset.day = d;
-    b.style.cssText = `left:${(x / 4).toFixed(3)}%;top:${(y / 5.6).toFixed(3)}%;width:${(GRID.cw / 4).toFixed(3)}%;height:${(GRID.ch / 5.6).toFixed(3)}%`;
+    b.style.cssText = `left:${(x / 4).toFixed(3)}%;top:${(y / 6.4).toFixed(3)}%;width:${(F.w / 4).toFixed(3)}%;height:${(F.h / 6.4).toFixed(3)}%`;
     if (d === 24) b.classList.add("grand");
-    b.setAttribute("aria-label", `Friandise du ${d} décembre`);
-    b.innerHTML = `<span class="w-glass">${window.TREAT(d)}</span><i class="tag">${d}</i><i class="spark"></i>`;
-    if (!unlocked(d)) { b.classList.add("locked"); b.setAttribute("aria-label", `Friandise du ${d} décembre, pas encore ouverte`); }
+    b.setAttribute("aria-label", `Fenêtre du ${d} décembre`);
+    b.innerHTML = `<span class="w-glass"><span class="w-room">${window.ROOM(d)}</span><i class="w-curtain l"></i><i class="w-curtain r"></i></span><i class="tag">${d}</i>`;
+    if (!unlocked(d)) { b.classList.add("locked"); b.setAttribute("aria-label", `Fenêtre du ${d} décembre, pas encore ouverte`); }
     if (d === todayNum) b.classList.add("today");
     if (store.get(seenKey(d))) b.classList.add("seen");
     b.addEventListener("click", () => openDay(d, b));
@@ -94,7 +86,7 @@
       r.type = "button";
       r.className = "t-replay";
       r.dataset.replay = d;
-      r.style.cssText = `left:${((x + GRID.cw - 13) / 4).toFixed(3)}%;top:${((y - 7) / 5.6).toFixed(3)}%`;
+      r.style.cssText = `left:${((x + F.w - 10) / 4).toFixed(3)}%;top:${((y - 9) / 6.4).toFixed(3)}%`;
       r.setAttribute("aria-label", `Rejouer le défi du ${d} décembre`);
       r.innerHTML = REPLAY;
       r.addEventListener("click", () => replayGame(d, b));
@@ -102,12 +94,12 @@
     }
     treats[d] = b;
   }
-  for (let d = 1; d <= 24; d++) makeTreat(d);
+  for (let d = 1; d <= 24; d++) makeWin(d);
 
   const hint = document.getElementById("hint");
   function updateHint() {
     const seen = Object.keys(treats).filter((d) => store.get(seenKey(d))).length;
-    if (seen) hint.textContent = seen === 24 ? "Toutes les friandises sont ouvertes" : `Encore ${24 - seen} friandise${24 - seen > 1 ? "s" : ""} à ouvrir`;
+    if (seen) hint.textContent = seen === 24 ? "Toutes les fenêtres sont ouvertes" : `Encore ${24 - seen} fenêtre${24 - seen > 1 ? "s" : ""} à ouvrir`;
   }
   updateHint();
 
@@ -142,7 +134,7 @@
   const letter = (d, el) => () => {
     const s = surprise(d);
     store.set(seenKey(d), "1"); el.classList.add("seen"); updateHint();
-    show(d, { caption: s.title || `Jour ${d}`, message: s.message, image: s.image, link: s.link, scene: window.TREAT(d), replay: hasGame(d) ? () => replayGame(d, el) : null }, el);
+    show(d, { caption: s.title || `Jour ${d}`, message: s.message, image: s.image, link: s.link, scene: window.ROOM(d), replay: hasGame(d) ? () => replayGame(d, el) : null }, el);
   };
 
   // ---------- Mini-jeux : on entre dans la boutique ----------
@@ -160,8 +152,8 @@
       window.GAMES[cfg.type](zone, cfg, () => { game.close(); onWin(); }, gameKey(d));
     });
   }
-  // La friandise se soulève et tinte avant d'ouvrir la lettre ; déjà ouverte, on entre aussitôt.
-  const openTime = (el) => (reduced ? 250 : el.classList.contains("seen") ? 300 : 800);
+  // La fenêtre se soulève et tinte avant d'ouvrir la lettre ; déjà ouverte, on entre aussitôt.
+  const openTime = (el) => (reduced ? 250 : el.classList.contains("seen") ? 300 : 1000);
   function openTreat(el) {
     const wait = openTime(el);
     chime();
@@ -178,7 +170,7 @@
     playGame(d, el);
   }
 
-  // En revenant à la devanture, la friandise se repose
+  // En revenant à la devanture, la fenêtre se repose
   let lastWin = null, pending = 0;
   document.querySelectorAll("#modal, #game").forEach((dlg) => dlg.addEventListener("close", () => {
     setTimeout(() => {
@@ -192,7 +184,7 @@
       const wait = isDecember ? d - todayNum : null;
       show(d, {
         caption: "Pas encore",
-        message: wait ? `Encore ${wait} jour${wait > 1 ? "s" : ""} avant que cette friandise sorte de la vitrine.` : "Cette friandise sortira de la vitrine en décembre.",
+        message: wait ? `Encore ${wait} jour${wait > 1 ? "s" : ""} avant que cette fenêtre sorte de la vitrine.` : "Cette fenêtre sortira de la vitrine en décembre.",
       }, el);
       return;
     }
