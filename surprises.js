@@ -48,19 +48,51 @@ window.SURPRISES = {
     },
   },
   3: {
-    title: "Chef, une table pour deux !",
-    message: "Tu as gagné un dîner au restaurant avec moi. Choisis l'adresse, je m'occupe du reste.",
-    image: "photos/jour3-toque.jpg",
-    // Carte à gratter : texte du ticket gagnant
+    title: "Va voir sous ton oreiller !",
+    message: "Ton cadeau t'attend sous ton oreiller. Un petit ange que j'y ai caché pour toi. 🤍",
+    // Carte à gratter : texte du ticket gagnant (le cadeau est caché sous l'oreiller le jour J)
     game: {
       type: "scratchCard",
       name: "Carte à gratter",
-      prize: "Bon pour un dîner pour deux au restaurant",
-      detail: "Ton chef s'occupe de la réservation.",
+      stub: "Pour Bibiche",
+      prize: "Un Sonny Angel pour toi",
+      detail: "Va voir sous ton oreiller…",
     },
   },
-  4:  { title: "Jour 4", message: "Écris ton message ici." },
-  5:  { title: "Jour 5", message: "Écris ton message ici." },
+  4: {
+    title: "On se connaît par cœur",
+    message: "Tu as répondu aux 10 questions. Ce soir, on compare nos réponses ?",
+    // Qui de nous deux : 10 questions, elle répond « Toi », « Moi » ou « Nous deux » (pas de bonne réponse)
+    game: {
+      type: "whoOfUs",
+      name: "Qui de nous deux ?",
+      questions: [
+        "Qui s'endort le premier devant un film ?",
+        "Qui se perd le plus facilement en voyage ?",
+        "Qui dit « encore cinq minutes » le matin ?",
+        "Qui pique des frites dans l'assiette de l'autre ?",
+        "Qui a le plus froid sous la couette ?",
+        "Qui est le plus gourmand ?",
+        "Qui pleure le plus devant un film triste ?",
+        "Qui prend le plus de photos en voyage ?",
+        "Qui est le plus têtu ?",
+        "Qui a dit « je t'aime » en premier ?",
+      ],
+    },
+  },
+  5: {
+    title: "Puzzle terminé !",
+    message: "Notre photo, remise en place pièce par pièce. 🤍",
+    image: "photos/jour5.jpg",
+    // Puzzle : la photo est découpée en 12 pièces (4 × 3) qu'elle remet en place
+    game: {
+      type: "puzzle",
+      name: "Le puzzle",
+      image: "photos/jour5.jpg",
+      cols: 4,
+      rows: 3,
+    },
+  },
   6:  { title: "Jour 6", message: "Écris ton message ici." },
   7:  { title: "Jour 7", message: "Écris ton message ici." },
   8:  { title: "Jour 8", message: "Écris ton message ici." },

@@ -161,7 +161,7 @@ window.fireworks = (duration = 5000) => {
 
   const ctx = host.getContext("2d");
   const W = (host.width = innerWidth * devicePixelRatio), H = (host.height = innerHeight * devicePixelRatio);
-  const colors = ["#ffd77a", "#ff6b8a", "#7fd6ff", "#b6ffcf", "#ffffff", "#ffb347"];
+  const colors = ["#e0243c", "#f2a516", "#1f8a57", "#e0569a", "#3a6fd8", "#ff7a2f"];
   const rockets = [], sparks = [];
   const end = performance.now() + duration;
   let last = 0;
@@ -173,7 +173,7 @@ window.fireworks = (duration = 5000) => {
     const n = 60 + ((Math.random() * 40) | 0);
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2, sp = (Math.random() * .6 + .6) * devicePixelRatio * 4.5;
-      sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: Math.random() < .2 ? "#ffffff" : r.c });
+      sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: Math.random() < .2 ? "#f2a516" : r.c });
     }
   }
   function frame(t) {
@@ -269,8 +269,8 @@ window.GAMES.scratchCard = (root, cfg, done, saveKey) => {
     <div class="sc-table">
       <div class="sc-ticket">
         <div class="sc-stub">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M15 6v14a4 4 0 0 0 4 4h0M19 6v14M23 6v14a4 4 0 0 1-4 4v18M33 6c-5 4-6 12-3 18h3v18"/></svg>
-          <span>Table pour deux</span>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 40S8 31 8 19a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 12-16 21-16 21z"/></svg>
+          <span>${cfg.stub || "Pour toi"}</span>
         </div>
         <div class="sc-face">
           <p class="sc-title">${cfg.prize}</p>
@@ -348,4 +348,106 @@ window.GAMES.scratchCard = (root, cfg, done, saveKey) => {
   cv.addEventListener("pointerdown", (e) => { down = true; lastPt = null; cv.setPointerCapture(e.pointerId); scratch(pt(e)); });
   cv.addEventListener("pointermove", (e) => { if (down) scratch(pt(e)); });
   ["pointerup", "pointercancel"].forEach((t) => cv.addEventListener(t, () => { down = false; measure(); }));
+};
+
+// Qui de nous deux : une question à la fois, trois réponses, pas de bonne réponse. Bilan à la fin.
+window.GAMES.whoOfUs = (root, cfg, done, saveKey) => {
+  const qs = cfg.questions, CHOICES = [["toi", "Toi"], ["moi", "Moi"], ["nous", "Nous deux"]];
+  let answers = [];
+  try { answers = JSON.parse(localStorage.getItem(saveKey)) || []; } catch {}
+  const persist = () => { try { localStorage.setItem(saveKey, JSON.stringify(answers)); } catch {} };
+  const REACT = { toi: "Toi, vraiment ?", moi: "Moi, ça se tient.", nous: "Nous deux, évidemment." };
+
+  function ask() {
+    const n = answers.length;
+    if (n >= qs.length) return recap();
+    root.innerHTML = `
+      <div class="wu-progress" role="img" aria-label="Question ${n + 1} sur ${qs.length}">${qs.map((_, i) => `<i class="${i < n ? "on" : i === n ? "now" : ""}"></i>`).join("")}</div>
+      <p class="wu-count">Question ${n + 1} sur ${qs.length}</p>
+      <h3 class="wu-q">${qs[n]}</h3>
+      <div class="wu-choices">${CHOICES.map(([k, l]) => `<button class="wu-btn wu-${k}" type="button" data-k="${k}">${l}</button>`).join("")}</div>
+      <p class="wu-react" aria-live="polite"></p>`;
+    root.querySelectorAll(".wu-btn").forEach((b) => b.addEventListener("click", () => {
+      root.querySelectorAll(".wu-btn").forEach((x) => { x.disabled = true; });
+      b.classList.add("picked");
+      root.querySelector(".wu-react").textContent = REACT[b.dataset.k];
+      answers.push(b.dataset.k); persist();
+      setTimeout(ask, 800);
+    }));
+  }
+
+  function recap() {
+    const c = { toi: 0, moi: 0, nous: 0 };
+    answers.forEach((a) => c[a]++);
+    const top = Object.entries(c).sort((a, b) => b[1] - a[1])[0][0];
+    const line = { toi: "Tu as surtout répondu « Toi ». Je m'en souviendrai.", moi: "Tu as surtout répondu « Moi ». J'assume tout.", nous: "Tu as surtout répondu « Nous deux ». Un duo, alors." }[top];
+    root.innerHTML = `
+      <h3 class="wu-q">Voilà ton bilan</h3>
+      <div class="wu-tally">${CHOICES.map(([k, l]) => `<div class="wu-bar"><span>${l}</span><i style="--w:${(c[k] / qs.length * 100).toFixed(0)}%"></i><b>${c[k]}</b></div>`).join("")}</div>
+      <p class="wu-react wu-final">${line}</p>
+      <ol class="wu-list">${qs.map((q, i) => `<li><span>${q}</span> <em>${CHOICES.find(([k]) => k === answers[i])?.[1] || ""}</em></li>`).join("")}</ol>
+      <button class="btn btn-primary wu-next" type="button">Continuer</button>`;
+    root.querySelector(".wu-next").addEventListener("click", () => { window.fireworks?.(4000); setTimeout(done, 900); });
+  }
+  ask();
+};
+
+// Puzzle : la photo est coupée en pièces mélangées sous le cadre ; on les glisse à leur place, elles s'aimantent.
+window.GAMES.puzzle = (root, cfg, done, saveKey) => {
+  const cols = cfg.cols || 4, rows = cfg.rows || 3, n = cols * rows;
+  let locked = [];
+  try { locked = JSON.parse(localStorage.getItem(saveKey)) || []; } catch {}
+  const persist = () => { try { localStorage.setItem(saveKey, JSON.stringify(locked)); } catch {} };
+  const W = Math.min(root.clientWidth || 340, 420), pw = W / cols, ph = pw * 0.75 * cols / rows * (rows / cols) * (cols / rows);
+  const imgRatio = 0.75, bh = W * imgRatio, pH = bh / rows, pW = W / cols, GAP = 14;
+  const stageH = bh + GAP + bh;
+  root.innerHTML = `
+    <p class="pz-hint">Glisse chaque pièce à sa place. <button class="pz-peek" type="button">Voir la photo</button></p>
+    <div class="pz-stage" style="width:${W}px;height:${stageH}px">
+      <div class="pz-board" style="width:${W}px;height:${bh}px;--img:url('${cfg.image}');background-size:${W}px ${bh}px"></div>
+      <div class="pz-tray" style="top:${bh + GAP}px;height:${bh}px"></div>
+    </div>
+    <p class="pz-count" aria-live="polite"></p>`;
+  const stage = root.querySelector(".pz-stage"), board = root.querySelector(".pz-board"), count = root.querySelector(".pz-count");
+  root.querySelector(".pz-peek").addEventListener("click", () => { board.classList.add("peek"); setTimeout(() => board.classList.remove("peek"), 2200); });
+
+  const order = [...Array(n).keys()].sort(() => Math.random() - 0.5);
+  const pieces = [];
+  let z = 10;
+  function updateCount() {
+    count.textContent = locked.length === n ? "Bravo, c'est complet !" : `${locked.length} pièce${locked.length > 1 ? "s" : ""} sur ${n}`;
+  }
+  for (let i = 0; i < n; i++) {
+    const c = i % cols, r = Math.floor(i / cols), el = document.createElement("div");
+    el.className = "pz-piece";
+    el.style.cssText = `width:${pW}px;height:${pH}px;background-image:url('${cfg.image}');background-size:${W}px ${bh}px;background-position:${-c * pW}px ${-r * pH}px`;
+    const place = (x, y) => { el.style.left = x + "px"; el.style.top = y + "px"; };
+    const slot = [c * pW, r * pH];
+    if (locked.includes(i)) { el.classList.add("locked"); place(...slot); }
+    else {
+      const k = order.indexOf(i), tc = k % cols, tr = Math.floor(k / cols);
+      place(Math.max(0, Math.min(W - pW, tc * pW + (Math.random() - .5) * 8)), bh + GAP + tr * pH + (Math.random() - .5) * 8);
+      el.style.transform = `rotate(${((Math.random() - .5) * 8).toFixed(1)}deg)`;
+    }
+    el.addEventListener("pointerdown", (e) => {
+      if (el.classList.contains("locked")) return;
+      e.preventDefault(); el.setPointerCapture(e.pointerId);
+      const sr = stage.getBoundingClientRect(), ox = e.clientX - sr.left - parseFloat(el.style.left), oy = e.clientY - sr.top - parseFloat(el.style.top);
+      el.style.zIndex = ++z; el.classList.add("drag"); el.style.transform = "none";
+      const move = (ev) => { place(Math.max(0, Math.min(W - pW, ev.clientX - sr.left - ox)), Math.max(0, Math.min(stageH - pH, ev.clientY - sr.top - oy))); };
+      const up = () => {
+        el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up);
+        el.classList.remove("drag");
+        const dx = parseFloat(el.style.left) - slot[0], dy = parseFloat(el.style.top) - slot[1];
+        if (Math.hypot(dx, dy) < Math.min(pW, pH) * 0.45) {
+          place(...slot); el.classList.add("locked", "snap"); locked.push(i); persist(); updateCount();
+          if (locked.length === n) { root.classList.add("pz-won"); window.fireworks?.(6000); setTimeout(done, 2600); }
+        }
+      };
+      el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    });
+    stage.appendChild(el); pieces.push(el);
+  }
+  updateCount();
+  if (locked.length === n) { root.classList.add("pz-won"); const b = document.createElement("button"); b.className = "btn btn-primary"; b.type = "button"; b.textContent = "Continuer"; b.addEventListener("click", done); root.appendChild(b); }
 };
