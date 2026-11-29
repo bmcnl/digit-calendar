@@ -10,7 +10,7 @@ window.OPEN_HOUR = 8;
 window.SURPRISES = {
   1: {
     title: "Grille complète !",
-    message: "Tu connais notre histoire par cœur… Je t'aime ❤️",
+    message: "Tu connais notre histoire par cœur… Je t'aime.",
     // Mots croisés : row/col = case de départ (0 = première ligne/colonne), dir = "A" (horizontal) ou "D" (vertical)
     game: {
       type: "crossword",
@@ -29,7 +29,7 @@ window.SURPRISES = {
   },
   2: {
     title: "Bruges, notre Venise du Nord",
-    message: "Les canaux, les briques rouges, et toi à côté de moi. Mon souvenir préféré. ❤️",
+    message: "Les canaux, les briques rouges, et toi à côté de moi. Mon souvenir préféré.",
     image: "photos/jour2.jpg",
     // Devine la photo : la photo est floue, elle se précise à chaque mauvaise réponse (indices optionnels : hints: ["…"])
     game: {
@@ -42,17 +42,15 @@ window.SURPRISES = {
   },
   3: {
     title: "Chef, une table pour deux !",
-    message: "Tu as gagné un dîner au restaurant avec moi. Choisis l'adresse, je m'occupe du reste. 🍷",
+    message: "Tu as gagné un dîner au restaurant avec moi. Choisis l'adresse, je m'occupe du reste.",
     image: "photos/jour3-toque.jpg",
-    imageFit: "contain", // affiche la photo en entier (sans recadrage)
     // Carte à gratter : texte du ticket gagnant
     game: {
       type: "scratchCard",
       name: "Carte à gratter",
-      intro: "Gratte la carte pour découvrir ton lot",
-      prize: "Une invitation au restaurant",
-      detail: "Dîner pour deux · table réservée par ton chef préféré",
-      image: "photos/jour3-toque.jpg",
+      kicker: "Bon pour",
+      prize: "Un dîner pour deux au restaurant",
+      detail: "Ton chef s'occupe de la réservation.",
     },
   },
   4:  { title: "Jour 4", message: "Écris ton message ici." },

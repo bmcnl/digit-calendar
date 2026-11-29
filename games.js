@@ -75,7 +75,7 @@ window.GAMES = {
     }
     function showWon() {
       clueBar.classList.add("cw-clue-won");
-      clueBar.textContent = "🎉 Grille complétée, félicitations !";
+      clueBar.textContent = "Grille complétée, félicitations !";
     }
     function focusWord(w) {
       dir = w.dir;
@@ -216,7 +216,7 @@ window.GAMES.guessPhoto = (root, cfg, done, saveKey) => {
     <p class="gp-q">${cfg.question}</p>
     <form class="gp-form">
       <input id="gp-input" type="text" autocomplete="off" placeholder="Ta réponse…" aria-label="Ta réponse">
-      <button type="submit">Valider</button>
+      <button class="btn btn-primary" type="submit">Valider</button>
     </form>
     <p class="gp-feedback" aria-live="polite"></p>
     <ul class="gp-hints"></ul>`;
@@ -230,7 +230,7 @@ window.GAMES.guessPhoto = (root, cfg, done, saveKey) => {
     if (st.won) {
       form.hidden = true;
       fb.className = "gp-feedback gp-ok";
-      fb.textContent = "Bravo, c'est bien Bruges ! 🎉";
+      fb.textContent = "Bravo, c'est bien Bruges !";
     }
   }
   form.addEventListener("submit", (e) => {
@@ -253,47 +253,41 @@ window.GAMES.guessPhoto = (root, cfg, done, saveKey) => {
   if (!st.won) setTimeout(() => input.focus(), 50);
 };
 
-// Carte à gratter : on gratte la couche dorée au doigt ou à la souris.
+// Carte à gratter : on gratte la couche rouge au doigt ou à la souris.
 window.GAMES.scratchCard = (root, cfg, done, saveKey) => {
   let won = false;
   try { won = localStorage.getItem(saveKey) === "won"; } catch {}
   root.innerHTML = `
-    <p class="sc-intro">${cfg.intro || "Gratte la carte"}</p>
-    <div class="sc-card">
-      <div class="sc-prize">
-        <img src="${cfg.image}" alt="">
-        <div>
-          <p class="sc-label">Tu as gagné</p>
-          <p class="sc-title">${cfg.prize}</p>
-          <p class="sc-detail">${cfg.detail || ""}</p>
-        </div>
+    <div class="sc-ticket">
+      <div class="sc-face">
+        <p class="sc-kicker">${cfg.kicker || "Bon pour"}</p>
+        <p class="sc-title">${cfg.prize}</p>
+        <p class="sc-note">${cfg.detail || ""}</p>
       </div>
       <canvas class="sc-foil" aria-label="Zone à gratter"></canvas>
     </div>
-    <p class="sc-progress" aria-live="polite"></p>`;
-  const card = root.querySelector(".sc-card"), cv = root.querySelector("canvas"), prog = root.querySelector(".sc-progress");
-  if (won) { cv.remove(); prog.textContent = "Carte grattée 🎉"; return; }
+    <p class="sc-hint" aria-live="polite">Gratte avec le doigt ou la souris.</p>`;
+  const card = root.querySelector(".sc-ticket"), cv = root.querySelector("canvas"), hint = root.querySelector(".sc-hint");
+  if (won) { cv.remove(); hint.textContent = "Déjà gratté."; return; }
 
   const ctx = cv.getContext("2d", { willReadFrequently: true });
   const dpr = devicePixelRatio || 1;
   function paint() {
     const r = card.getBoundingClientRect();
     cv.width = r.width * dpr; cv.height = r.height * dpr;
-    const g = ctx.createLinearGradient(0, 0, cv.width, cv.height);
-    g.addColorStop(0, "#c9a24a"); g.addColorStop(.35, "#f6df8f"); g.addColorStop(.6, "#b98a2e"); g.addColorStop(1, "#ecd07a");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
-    ctx.fillStyle = "rgba(255,255,255,.18)";
-    for (let i = 0; i < 260; i++) ctx.fillRect(Math.random() * cv.width, Math.random() * cv.height, 2 * dpr, 2 * dpr);
-    ctx.fillStyle = "#5a3d0c"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.font = `700 ${20 * dpr}px Quicksand, sans-serif`;
-    ctx.fillText("✦ GRATTE ICI ✦", cv.width / 2, cv.height / 2);
+    ctx.fillStyle = "#b8232b"; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 2 * dpr;
+    for (let x = -cv.height; x < cv.width; x += 14 * dpr) { ctx.beginPath(); ctx.moveTo(x, cv.height); ctx.lineTo(x + cv.height, 0); ctx.stroke(); }
+    ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = `700 ${22 * dpr}px Quicksand, sans-serif`;
+    ctx.fillText("Gratte ici", cv.width / 2, cv.height / 2);
   }
   requestAnimationFrame(paint);
 
   let down = false, lastPt = null, moves = 0;
   const pt = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr]; };
   function scratch(p) {
-    ctx.globalCompositeOperation = "destination-out";
+    ctx.globalCompositeOperation = "destination-out"; ctx.strokeStyle = "#000";
     ctx.lineWidth = 46 * dpr; ctx.lineCap = "round"; ctx.lineJoin = "round";
     ctx.beginPath(); ctx.moveTo(...(lastPt || p)); ctx.lineTo(...p); ctx.stroke();
     lastPt = p;
@@ -303,15 +297,13 @@ window.GAMES.scratchCard = (root, cfg, done, saveKey) => {
     const data = ctx.getImageData(0, 0, cv.width, cv.height).data;
     let clear = 0, n = 0;
     for (let i = 3; i < data.length; i += 4 * 16) { n++; if (data[i] === 0) clear++; }
-    const pct = clear / n;
-    prog.textContent = pct > .05 ? `${Math.min(100, Math.round(pct / .55 * 100))} %` : "";
-    if (pct > .55 && !won) win();
+    if (clear / n > .55 && !won) win();
   }
   function win() {
     won = true;
     try { localStorage.setItem(saveKey, "won"); } catch {}
     cv.classList.add("sc-gone");
-    prog.textContent = "Bravo ! 🎉";
+    hint.textContent = "Gagné !";
     window.fireworks?.(6000);
     setTimeout(done, 2800);
   }

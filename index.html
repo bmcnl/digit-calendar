@@ -13,10 +13,7 @@
     <span class="doodle" style="top:6%;left:6%;width:26px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span>
     <span class="doodle" style="top:14%;right:8%;width:22px;transform:rotate(-20deg)"><svg viewBox="0 0 24 40" fill="none"><path d="M8 38V12a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M8 38V12a6 6 0 0 1 12 0v3" stroke="#fff" stroke-width="6" stroke-dasharray="3 5" stroke-linecap="butt"/><path d="M8 38V12a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" fill="none" opacity="0" /></svg></span>
     <span class="doodle" style="top:30%;left:4%;width:24px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z"/></svg></span>
-    <span class="doodle" style="top:44%;right:5%;width:20px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span>
-    <span class="doodle" style="top:62%;left:7%;width:20px;transform:rotate(15deg)"><svg viewBox="0 0 24 40" fill="none"><path d="M8 38V12a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M8 38V12a6 6 0 0 1 12 0v3" stroke="#fff" stroke-width="6" stroke-dasharray="3 5" stroke-linecap="butt"/><path d="M8 38V12a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" fill="none" opacity="0" /></svg></span>
     <span class="doodle" style="top:76%;right:9%;width:26px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z"/></svg></span>
-    <span class="doodle" style="top:88%;left:12%;width:18px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span>
     <svg class="sleigh" viewBox="0 0 120 30"><g fill="#c4262e">
       <path d="M78 18h24c4 0 6-3 6-6h3c0 6-4 10-9 10H80z"/><rect x="84" y="10" width="14" height="8" rx="2"/>
       <path d="M100 8l4-3 2 2-3 3z"/>
@@ -87,26 +84,34 @@
   </main>
 
   <dialog id="modal">
-    <div class="polaroid">
-      <span class="tape"></span>
-      <span class="badge-day"></span>
-      <div class="photo"></div>
-      <p class="caption"></p>
-    </div>
-    <div class="note candy">
-      <p class="day-label"><span class="priority"></span></p>
-      <p class="msg"></p>
-      <a class="link" target="_blank" rel="noopener" hidden>Ouvrir le lien</a>
-      <button class="replay" type="button" hidden>↻ Rejouer le défi</button>
-      <button class="close" type="button">Retour à la rue</button>
-    </div>
+    <article class="letter">
+      <span class="stamp-day" aria-hidden="true"></span>
+      <figure class="letter-photo" hidden><img alt=""></figure>
+      <div class="letter-body">
+        <h2 class="caption"></h2>
+        <p class="day-label"></p>
+        <p class="msg"></p>
+        <a class="link" target="_blank" rel="noopener" hidden>Ouvrir le lien</a>
+      </div>
+      <div class="letter-actions">
+        <button class="replay btn btn-secondary" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          Rejouer le défi
+        </button>
+        <button class="close btn btn-primary" type="button">Retour à la rue</button>
+      </div>
+    </article>
   </dialog>
 
   <dialog id="game" class="game">
     <header class="game-head">
-      <span class="game-day"></span>
-      <h2 class="game-title"></h2>
-      <button class="game-close" type="button" aria-label="Fermer le jeu">×</button>
+      <div>
+        <h2 class="game-title"></h2>
+        <p class="game-day"></p>
+      </div>
+      <button class="game-close" type="button" aria-label="Fermer le jeu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </header>
     <div class="game-zone"></div>
   </dialog>
