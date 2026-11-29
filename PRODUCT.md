@@ -55,7 +55,8 @@ Brief de l'auteur (29 novembre 2026), contraignant :
 - Textures : papier épais légèrement grainé, feuille d'or, rubans de satin, buée sur une vitre, flocons discrets.
 - Illustration : un trait fin et des aplats doux, un peu de grain. Pas de 3D brillante ni de photos de banque d'images.
 - Animations lentes et délicates : un volet qui s'ouvre doucement, une lumière chaude qui s'allume derrière la fenêtre ouverte, une neige légère en fond, un léger tintement à l'ouverture.
-- À éviter : un rendu générique ou « carte de vœux d'entreprise » ; le kitsch de Noël (rouge et vert criards, pères Noël en cartoon) ; tout rendu enfantin (dessin animé, clip-art) ou sage (plat, sans effet).
+- Décorations de Noël bien présentes (demande du 29 novembre, après la première version jugée « trop simple, trop fade ») : guirlandes, lumières, couleur, un Père Noël et des petits lutins. Ils sont dessinés au trait fin, comme dans les livres illustrés d'autrefois, jamais en cartoon criard.
+- À éviter : un rendu générique ou « carte de vœux d'entreprise » ; le rouge et vert criards ; tout rendu enfantin façon dessin animé ou clip-art ; un immeuble fade ou sage, sans lumière.
 - Surnom de la destinataire : « Bibiche ». Français, tutoiement, ton tendre et complice.
 
 ## Evidence on Hand

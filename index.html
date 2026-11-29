@@ -3,40 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Maison des surprises</title>
+  <title>Maison des Surprises</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg class="defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2445"/><stop offset=".55" stop-color="#34407a"/><stop offset=".84" stop-color="#b98494"/><stop offset="1" stop-color="#e8b77c"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".95"/><stop offset=".4" stop-color="#f6c977" stop-opacity=".45"/><stop offset="1" stop-color="#f6c977" stop-opacity="0"/></radialGradient>
+      <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b4"/><stop offset="1" stop-color="#e9a95e"/></linearGradient>
+    </defs>
+  </svg>
+
   <div class="sky" aria-hidden="true">
     <div class="stars" id="stars"></div>
-    <div class="aurora a1"></div><div class="aurora a2"></div>
     <div class="moon"></div>
-    <canvas id="sky-fx"></canvas>
     <div class="shoot" id="shoot"></div>
-    <svg class="santa" viewBox="0 0 150 34"><g fill="#ffeab0">
-      <path d="M96 20h30c5 0 8-4 8-8h4c0 8-5 13-12 13H98z"/><rect x="104" y="10" width="18" height="10" rx="3"/><path d="M126 8l5-4 3 3-4 4z"/>
-      <g id="deer"><ellipse cx="72" cy="18" rx="9" ry="4.4"/><path d="M80 14l5-6 1 1-4 6zM66 21l-3 7h1.4l4-6zM77 21l1 7h1.4l-1-7z"/><path d="M84 8l-2-5M84 8l4-4" stroke="#ffeab0" stroke-width="1.2" fill="none"/></g>
-      <use href="#deer" x="-24"/><use href="#deer" x="-48"/>
-      <path d="M80 17L104 17" stroke="#ffeab0" stroke-width="1" fill="none"/>
-    </g></svg>
-    <svg class="city city-far" id="city-far"></svg>
-    <svg class="city city-near" id="city-near"></svg>
+    <svg class="roofs roofs-far" id="city-far"></svg>
+    <svg class="roofs roofs-near" id="city-near"></svg>
   </div>
   <canvas id="snow"></canvas>
 
   <section id="gate" class="gate">
-    <div class="gate-card candy">
-      <span class="postmark">PAR<br>AVION</span>
-      <span class="stamp"><svg viewBox="0 0 24 40" fill="none"><path d="M8 38V12a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M8 38V12a6 6 0 0 1 12 0v3" stroke="#fff" stroke-width="6" stroke-dasharray="3 5" stroke-linecap="butt"/><path d="M8 38V12a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" fill="none" opacity="0" /></svg></span>
-      <p class="address">
-        <span class="to">Pour Bibiche</span>
-        <span class="line">Maison des surprises</span>
-        <span class="line">Pôle Nord</span>
-      </p>
+    <div class="gate-card">
+      <p class="gate-sign">Maison des Surprises</p>
+      <p class="gate-to">Pour Bibiche, une fenêtre par jour jusqu'à Noël</p>
       <div id="countdown-box">
-        <p>Ouverture de l'enveloppe dans…</p>
+        <p class="gate-label">Les fenêtres s'allument dans</p>
         <div class="countdown">
           <div><b id="cd-d">0</b><span>jours</span></div>
           <div><b id="cd-h">00</b><span>heures</span></div>
@@ -45,57 +40,29 @@
         </div>
       </div>
       <form id="pw-form" hidden>
-        <p>Le mot de passe pour ouvrir :</p>
-        <input id="pw" type="password" autocomplete="current-password" placeholder="Mot de passe" required>
-        <button type="submit">Ouvrir</button>
-        <p class="pw-err" hidden>Ce n'est pas le bon mot de passe, réessaie.</p>
+        <label class="gate-label" for="pw">Code d'entrée</label>
+        <input id="pw" type="password" autocomplete="current-password" placeholder="Ton code">
+        <button class="btn btn-primary" type="submit">Entrer</button>
+        <p class="pw-err" hidden>Ce n'est pas le bon code. Réessaie.</p>
       </form>
-      <div class="gate-foot">
-        <span class="gate-doodles"><span style="width:22px;display:block"><svg viewBox="0 0 24 40" fill="none"><path d="M8 38V12a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M8 38V12a6 6 0 0 1 12 0v3" stroke="#fff" stroke-width="6" stroke-dasharray="3 5" stroke-linecap="butt"/><path d="M8 38V12a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" fill="none" opacity="0" /></svg></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span>
-        <span class="priority">Prioritaire</span>
-      </div>
     </div>
   </section>
 
-  <main id="scene" class="scene" hidden>
-    <p class="hint" id="hint">Touche une fenêtre pour l'ouvrir</p>
-    <div class="stage" id="stage">
-      <div class="wing wing-l"></div><div class="wing wing-r"></div>
-      <div class="building">
-        <div class="chimneys">
-          <i class="chim c1"><b class="smoke"></b><b class="smoke s2"></b></i>
-          <i class="chim c2"><b class="smoke s3"></b><b class="smoke"></b></i>
-          <i class="chim c3"><b class="smoke s2"></b><b class="smoke s3"></b></i>
-        </div>
-        <div class="mansard" id="mansard"></div>
-        <svg class="roof-lights" id="roof-lights" viewBox="0 0 540 40" preserveAspectRatio="none"></svg>
-        <div class="facade" id="facade"></div>
-        <div class="ground-floor">
-          <div class="shop-l">
-            <div class="sign">Maison des surprises</div>
-            <div class="shop-win" data-scene="gifts"></div>
-          </div>
-          <div class="entrance">
-            <span class="lantern"></span>
-            <div class="arch-door"><i class="wreath"></i></div>
-          </div>
-          <div class="cafe">
-            <div class="awning"></div>
-            <div class="cafe-win"><span data-scene="couple"></span><span data-scene="cocoa"></span></div>
-          </div>
-        </div>
-        <span class="street-tree" data-scene="tree"></span>
-        <span class="lamp"></span>
-        <span class="walkers"><i></i><i></i></span>
-      </div>
-      <div class="snow-ground"></div>
-    </div>
+  <main id="scene" class="street" hidden>
+    <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Couper le tintement">
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+    </button>
+    <p class="hint" id="hint">Touche la fenêtre allumée</p>
+    <div class="building" id="building"></div>
+    <div class="pavement" aria-hidden="true"><i class="lamp-post"></i><i class="walker w1"></i><i class="walker w2"></i></div>
   </main>
 
   <dialog id="modal">
     <article class="letter">
-      <span class="stamp-day" aria-hidden="true"></span>
-      <figure class="letter-photo" hidden><img alt=""></figure>
+      <span class="plaque stamp-day" aria-hidden="true"></span>
+      <div class="letter-scene" aria-hidden="true"></div>
+      <figure class="letter-photo" hidden><img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></figure>
       <div class="letter-body">
         <h2 class="caption"></h2>
         <p class="day-label"></p>
@@ -104,24 +71,22 @@
       </div>
       <div class="letter-actions">
         <button class="replay btn btn-secondary" type="button" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
           Rejouer le défi
         </button>
-        <button class="close btn btn-primary" type="button">Retour à la rue</button>
+        <button class="close btn btn-primary" type="button">Refermer la fenêtre</button>
       </div>
     </article>
   </dialog>
 
   <dialog id="game" class="game">
-    <div class="game-lights" aria-hidden="true"></div>
-    <div class="game-motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <header class="game-head">
       <div>
         <h2 class="game-title"></h2>
         <p class="game-day"></p>
       </div>
       <button class="game-close" type="button" aria-label="Fermer le jeu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </header>
     <div class="game-zone"></div>
@@ -129,6 +94,7 @@
 
   <script src="surprises.js"></script>
   <script src="scenes.js"></script>
+  <script src="decor.js"></script>
   <script src="fx.js"></script>
   <script src="games.js"></script>
   <script src="gate.js"></script>

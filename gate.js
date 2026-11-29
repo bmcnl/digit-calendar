@@ -38,6 +38,9 @@
   }
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const err = form.querySelector(".pw-err");
+    if (!document.getElementById("pw").value.trim()) { err.textContent = "Il te faut le code, Bibiche."; err.hidden = false; return; }
+    err.textContent = "Ce n'est pas le bon code. Réessaie.";
     const h = await sha256(document.getElementById("pw").value.trim());
     if (h === window.PASSWORD_SHA256) {
       try { localStorage.setItem(KEY, h); } catch {}
