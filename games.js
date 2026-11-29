@@ -449,3 +449,64 @@ window.GAMES.puzzle = (root, cfg, done, saveKey) => {
   updateCount();
   if (locked.length === n) { root.classList.add("pz-won"); const b = document.createElement("button"); b.className = "btn btn-primary"; b.type = "button"; b.textContent = "Continuer"; b.addEventListener("click", done); root.appendChild(b); }
 };
+
+// Vietnamien de Saïgon : des fiches (mot, prononciation, sens, astuce, écoute) puis un quiz. Ne bloque jamais.
+window.GAMES.viet = (root, cfg, done) => {
+  const L = cfg.lessons;
+  let step = 0, mode = "learn", qi = 0, score = 0;
+  const order = [...L.keys()].sort(() => Math.random() - 0.5);
+  const hasSpeech = "speechSynthesis" in window;
+  let voice = null;
+  const pick = () => { voice = hasSpeech ? speechSynthesis.getVoices().find((v) => /^vi/i.test(v.lang)) || null : null; };
+  if (hasSpeech) { pick(); speechSynthesis.addEventListener?.("voiceschanged", pick); }
+  const say = (t) => {
+    if (!hasSpeech) return false;
+    pick();
+    if (!voice) return false;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.lang = "vi-VN"; u.voice = voice; u.rate = .8;
+    speechSynthesis.speak(u); return true;
+  };
+  const listen = (t, note) => `<button class="vi-listen" type="button" data-say="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>Écouter</button><span class="vi-nov" hidden>Pas de voix vietnamienne sur cet appareil : lis la prononciation.</span>`;
+  const wire = () => root.querySelectorAll(".vi-listen").forEach((b) => b.addEventListener("click", () => { if (!say(b.dataset.say)) b.nextElementSibling.hidden = false; }));
+  const bar = (n, total) => `<div class="wu-progress" role="img" aria-label="${n} sur ${total}">${[...Array(total).keys()].map((i) => `<i class="${i < n ? "on" : i === n ? "now" : ""}"></i>`).join("")}</div>`;
+
+  function learn() {
+    if (step >= L.length) { mode = "quiz"; return quiz(); }
+    const c = L[step];
+    root.innerHTML = `${bar(step, L.length)}<p class="wu-count">Leçon ${step + 1} sur ${L.length}</p>
+      <div class="vi-card"><p class="vi-word">${c.vi}</p><p class="vi-sound">${c.sound}</p><p class="vi-fr">${c.fr}</p>${listen(c.say)}</div>
+      <p class="vi-note">${c.note}</p>
+      <button class="btn btn-primary vi-next" type="button">${step + 1 === L.length ? "Passer au quiz" : "Mot suivant"}</button>`;
+    wire(); root.querySelector(".vi-next").addEventListener("click", () => { step++; learn(); });
+  }
+
+  function quiz() {
+    if (qi >= order.length) return end();
+    const c = L[order[qi]];
+    const wrong = L.filter((x) => x !== c).sort(() => Math.random() - 0.5).slice(0, 2);
+    const opts = [c, ...wrong].sort(() => Math.random() - 0.5);
+    root.innerHTML = `${bar(qi, order.length)}<p class="wu-count">Quiz ${qi + 1} sur ${order.length}</p>
+      <h3 class="wu-q">Que veut dire <span class="vi-q">${c.vi}</span> ?</h3>${listen(c.say)}
+      <div class="vi-opts">${opts.map((o) => `<button class="wu-btn vi-opt" type="button" data-k="${L.indexOf(o)}">${o.fr}</button>`).join("")}</div>
+      <p class="wu-react" aria-live="polite"></p>`;
+    wire();
+    root.querySelectorAll(".vi-opt").forEach((b) => b.addEventListener("click", () => {
+      const ok = +b.dataset.k === L.indexOf(c);
+      root.querySelectorAll(".vi-opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === L.indexOf(c)) x.classList.add("good"); });
+      if (!ok) b.classList.add("bad"); else score++;
+      root.querySelector(".wu-react").textContent = ok ? "Oui, c'est ça !" : `Presque : « ${c.vi} » veut dire « ${c.fr} ».`;
+      setTimeout(() => { qi++; quiz(); }, ok ? 800 : 1700);
+    }));
+  }
+
+  function end() {
+    const n = order.length;
+    root.innerHTML = `<h3 class="wu-q">${score} sur ${n}</h3>
+      <p class="wu-react wu-final">${score === n ? "Sans faute. Les Saïgonnais seraient fiers." : score >= n / 2 ? "Pas mal du tout, le reste viendra en pratiquant." : "C'est un début. Rejoue le cours quand tu veux."}</p>
+      <ol class="wu-list">${L.map((c) => `<li><span>${c.vi}</span> <em>${c.fr}</em></li>`).join("")}</ol>
+      <button class="btn btn-primary vi-end" type="button">Continuer</button>`;
+    root.querySelector(".vi-end").addEventListener("click", () => { window.fireworks?.(3500); setTimeout(done, 700); });
+  }
+  learn();
+};

@@ -93,7 +93,25 @@ window.SURPRISES = {
       rows: 5,
     },
   },
-  6:  { title: "Jour 6", message: "Écris ton message ici." },
+  6: {
+    title: "Bravo, tu parles saïgonnais !",
+    message: "Tu as appris tes premiers mots de vietnamien, celui qu'on parle à Hô Chi Minh-Ville. Il est temps de les essayer sur moi. 🤍",
+    // Mini cours : 8 mots et phrases (avec prononciation et astuce), puis un quiz. Vietnamien du Sud (Saïgon).
+    game: {
+      type: "viet",
+      name: "Vietnamien de Saïgon",
+      lessons: [
+        { vi: "Xin chào", say: "xin chào", sound: "sin tchaô", fr: "Bonjour", note: "Pour dire bonjour à quelqu'un, on ajoute souvent « anh » (un homme) ou « chị » (une femme) : « Chào anh »." },
+        { vi: "Dạ", say: "dạ", sound: "ya", fr: "Oui (poli)", note: "Au Sud, on dit « dạ » à la place de « vâng ». C'est aussi le « oui, je vous écoute » poli. Tu l'entendras partout à Saïgon." },
+        { vi: "Cảm ơn", say: "cảm ơn", sound: "kam eun", fr: "Merci", note: "Au Sud, on entend plutôt « cám ơn ». Avec « anh » : « Cảm ơn anh »." },
+        { vi: "Xin lỗi", say: "xin lỗi", sound: "sin lôï", fr: "Pardon, désolé", note: "Pour s'excuser, ou pour attirer l'attention d'un serveur poliment." },
+        { vi: "Hông", say: "không", sound: "hômm", fr: "Non (parlé)", note: "Au Sud, « không » se prononce et s'écrit souvent « hông » à l'oral. Un « non » doux, très saïgonnais." },
+        { vi: "Ngon quá!", say: "ngon quá", sound: "ngon ouâ", fr: "C'est trop bon !", note: "Le mot de la gourmande. Tu peux ajouter « trời » (« ngon quá trời ») pour dire délicieux à l'extrême." },
+        { vi: "Em yêu anh", say: "em yêu anh", sound: "emm iêou aïn", fr: "Je t'aime", note: "Dit par une femme à un homme : « em » est elle, « anh » est lui. L'inverse : « Anh yêu em »." },
+        { vi: "Cho em ly cà phê sữa đá", say: "cho em ly cà phê sữa đá", sound: "tcho emm li ka fé sua da", fr: "Un café glacé au lait, s'il vous plaît", note: "LA boisson de Saïgon : le café très serré, lait concentré sucré, sur glace. « Cho em » veut dire « donnez-moi », en parlant poliment." },
+      ],
+    },
+  },
   7:  { title: "Jour 7", message: "Écris ton message ici." },
   8:  { title: "Jour 8", message: "Écris ton message ici." },
   9:  { title: "Jour 9", message: "Écris ton message ici." },
