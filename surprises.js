@@ -19,7 +19,7 @@ window.SURPRISES = {
         { answer: "HONGKONG", clue: "Une ville où les gratte-ciel font du karaoké avec la baie, et dont le nom résonne deux fois comme un gong.", row: 1, col: 0, dir: "A" },
         { answer: "BOLOBOLO", clue: "Notre cantine du cœur : son nom bégaie, mais nos assiettes, elles, n'hésitent jamais.", row: 0, col: 1, dir: "D" },
         { answer: "BIBICHE", clue: "C'est toi quand je suis tout mielleux.", row: 4, col: 1, dir: "A" },
-        { answer: "CHAPANDA", clue: "Notre QG à perles : on y entre pour « un seul », on en ressort toujours avec une paille XXL.", row: 3, col: 6, dir: "D" },
+        { answer: "CHAPANDA", clue: "Notre QG à perles : on y entre pour « un seul », on en ressort toujours avec une paille pour deux.", row: 3, col: 6, dir: "D" },
         { answer: "LFI", clue: "Trois lettres qui me font lever les yeux au ciel à chaque débat télé.", row: 6, col: 1, dir: "A" },
         { answer: "HELENE", clue: "Celle sans qui je ne serais pas là. Son prénom se lit pareil à l'endroit et à l'envers… presque !", row: 8, col: 2, dir: "A" },
         { answer: "HOKA", clue: "Dix kilomètres, deux dossards, des jambes en compote… et la marque de chaussures qui organisait tout ça.", row: 10, col: 3, dir: "A" },
