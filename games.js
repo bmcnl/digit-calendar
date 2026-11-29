@@ -298,7 +298,7 @@ window.GAMES.scratchCard = (root, cfg, done, saveKey) => {
     ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 2 * dpr;
     for (let x = -cv.height; x < cv.width; x += 16 * dpr) { ctx.beginPath(); ctx.moveTo(x, cv.height); ctx.lineTo(x + cv.height, 0); ctx.stroke(); }
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.font = `700 ${24 * dpr}px Quicksand, sans-serif`;
+    ctx.font = `700 ${24 * dpr}px Figtree, sans-serif`;
     ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.fillText("Gratte ici", cv.width / 2, cv.height / 2 + 2 * dpr);
     ctx.fillStyle = "#6b4a10"; ctx.fillText("Gratte ici", cv.width / 2, cv.height / 2);
   }

@@ -1,6 +1,6 @@
 /* Nuit de Noël dans une rue de Paris.
    Un immeuble en pierre, des fenêtres éclairées, un ciel vivant. L'écriture manuscrite (Caveat) reste réservée aux
-   textes « écrits à la main » ; le reste est en Quicksand. Les jeux se passent dans une pièce chaude de l'immeuble. */
+   textes « écrits à la main » ; le reste est en Figtree. Les jeux se passent dans une pièce chaude de l'immeuble. */
 :root {
   --night-1: #0a0f2e; --night-2: #17205a; --night-3: #2f3278;
   --glow: #ffc66b; --glow-2: #f59b3d; --glow-3: #b7612a;
@@ -9,7 +9,7 @@
   --snow: #e6ecff; --ink: #3a1d20; --muted: #7d5258; --paper: #fbf1de; --card: #fff8f6; --pink: #f4c4cb;
   --r: 12px;
   --hand: "Caveat", "Segoe Print", cursive;
-  --ui: "Quicksand", system-ui, sans-serif;
+  --ui: "Figtree", system-ui, sans-serif;
   --stripes: repeating-linear-gradient(-45deg, var(--red) 0 9px, #fff 9px 18px);
   --brick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='32'%3E%3Crect width='48' height='32' fill='%23b07a5c'/%3E%3Cg fill='%23d19a76' opacity='.28'%3E%3Crect x='2' y='2' width='20' height='5'/%3E%3Crect x='27' y='19' width='19' height='5'/%3E%3Crect x='28' y='3' width='16' height='4'/%3E%3C/g%3E%3Cg fill='none' stroke='%236e4430' stroke-width='1.6' opacity='.55'%3E%3Cpath d='M0 16H48M0 32H48M24 0V16M0 16V32M48 16V32'/%3E%3C/g%3E%3C/svg%3E");
   color-scheme: dark;
