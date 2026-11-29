@@ -285,3 +285,102 @@ html.vt .letter { animation: none; }
 .pz-piece.snap { animation: snap .35s ease-out; }
 @keyframes snap { 40% { filter: brightness(1.25); } }
 .pz-count { margin: 12px 0 0; text-align: center; font: 700 18px/1.3 var(--display); color: var(--bord); }
+
+
+/* ================= Carte postale de Noël : rouge, rose, blanc (références du 29 nov.) ================= */
+:root {
+  --display: "Homemade Apple", cursive;
+  --ui: "Google Sans", system-ui, sans-serif;
+  --bord: #c4152f; --bord-2: #8f0d22; --rose: #f6b3c4; --pink: #f7b9c9; --pink-2: #fde0e8; --cream: #fff4e6;
+  --ink: #4a1220; --ink-soft: #8a4a58; --ink-line: rgba(143, 13, 34, .4);
+  --candy: repeating-linear-gradient(-45deg, #c4152f 0 9px, #fff 9px 18px);
+  --paper: linear-gradient(var(--cream), #ffeadb);
+}
+.sound { border-color: var(--pink); background: rgba(196, 21, 47, .92); color: #fff; }
+.hint { font-family: var(--script); }
+
+/* Les titres en écriture manuscrite */
+.caption, .game-title, .gp-q, .cw-lists h3, .sc-title, .wu-q, .gate-sign, .gp-ok, .gp-print figcaption, .pz-count, .wu-react { font-style: normal; font-weight: 400; letter-spacing: 0; }
+.game-title { font-size: clamp(19px, 5.4vw, 23px); line-height: 1.5; }
+.gp-q { font-size: 17px; line-height: 1.7; margin: 28px 0 14px; }
+.cw-lists h3 { font-size: 15px; line-height: 1.6; }
+.sc-title { font-size: clamp(17px, 5vw, 22px); line-height: 1.6; }
+.wu-q { font-size: clamp(17px, 5vw, 21px); line-height: 1.7; margin-bottom: 20px; }
+.wu-btn { font: 400 15px/1.3 var(--display); }
+.wu-react { font-size: 13px; line-height: 1.7; }
+.gp-ok { font-size: 16px; }
+.gp-print figcaption { font-size: 14px; }
+.pz-count { font-size: 14px; }
+.cw-cell input { font: 700 clamp(17px, 5.2vw, 22px)/1 var(--ui); }
+.gate-sign { font-size: clamp(26px, 7.6vw, 34px); line-height: 1.5; color: var(--bord); }
+.gate-to { font: 500 16px/1.5 var(--ui); font-style: normal; }
+.plaque, .countdown b, .tag { font-family: var(--plate); }
+
+/* Boutons */
+.btn-primary { background: var(--bord); border-color: var(--bord-2); color: #fff; box-shadow: 0 4px 0 var(--bord-2); }
+.btn-primary:hover { background: #d81c38; }
+.btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--bord-2); }
+.btn-secondary { background: var(--pink-2); color: var(--bord); border: 2px solid var(--bord); }
+.btn-secondary:hover { background: var(--pink); }
+
+/* La carte : papier crème, bord en rayures rouges et blanches, timbre, cachet */
+.letter { overflow: visible; border: 9px solid transparent; border-radius: 4px; background: var(--grain-soft), var(--paper) padding-box, var(--candy) border-box; box-shadow: 0 26px 50px rgba(60, 0, 15, .5); }
+.letter::after { display: none; }
+.pc-top { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start; padding: 18px 14px 0 18px; }
+.caption { margin: 6px 0 0; font-family: var(--display); font-size: clamp(18px, 5.2vw, 22px); line-height: 1.65; color: var(--bord); text-wrap: balance; }
+.stamp { position: relative; width: 90px; height: 130px; padding: 6px; filter: drop-shadow(0 2px 3px rgba(60, 0, 15, .35));
+  background: radial-gradient(circle at 5px 5px, var(--cream) 3.4px, transparent 3.9px) -5px -5px / 10px 10px, var(--pink); }
+.stamp .letter-scene { position: absolute; inset: 7px 7px 24px; height: auto; border: 0; background: radial-gradient(ellipse at 50% 60%, #ffe6b8, #f7a56d 85%); display: block; overflow: hidden; box-shadow: inset 0 0 0 1.5px var(--bord); }
+.stamp .letter-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: url(#hand); }
+.stamp-day.plaque { position: absolute; left: 7px; right: 7px; bottom: 7px; top: auto; width: auto; height: 17px; min-width: 0; padding: 0; border-radius: 0; display: block; text-align: center; background: var(--bord); color: #fff; font: 700 11px/17px var(--plate); letter-spacing: .12em; box-shadow: none; }
+.stamp-day:not(.plaque) { position: absolute; left: 7px; right: 7px; bottom: 7px; height: 17px; background: var(--bord); color: #fff; font: 700 12px/17px var(--plate); text-align: center; letter-spacing: .1em; }
+.postmark { position: absolute; z-index: 3; width: 68px; height: 68px; right: 54px; top: 108px; overflow: visible; color: var(--bord); opacity: .78; transform: rotate(-14deg); pointer-events: none; mix-blend-mode: multiply; }
+.day-label { margin: 6px 18px 12px; font: 500 15px/1.4 var(--ui); color: var(--bord); }
+.day-label::before { content: ""; display: inline-block; width: 14px; height: 13px; margin-right: 7px; vertical-align: -1px; background: var(--pink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21S1 14 1 7.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 11 2.500C23 14 12 21 12 21z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21S1 14 1 7.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 11 2.500C23 14 12 21 12 21z'/%3E%3C/svg%3E") center / contain no-repeat; background: var(--bord); }
+.letter-photo { margin: 4px 18px 6px; padding: 6px 6px 22px; background: #fff; border: 0; box-shadow: 0 0 0 1px var(--pink), 0 6px 14px rgba(143, 13, 34, .2); transform: rotate(-1.4deg); }
+.letter-photo::before, .letter-photo::after { display: none; }
+.letter-body { padding: 4px 18px 6px; }
+.msg { font: 400 16px/1.7 var(--ui); color: var(--ink); max-width: 34ch; }
+.link { color: var(--bord); font-weight: 700; }
+.letter-actions { padding: 10px 18px 20px; }
+
+/* Jeux : carte postale, bandeau rayé et fond rose très pâle */
+dialog.game { background: var(--grain-soft), radial-gradient(ellipse 80% 30% at 50% 0, rgba(247, 185, 201, .7), transparent 75%), var(--paper); border-top: 10px solid transparent; border-image: var(--candy) 10 0 0 / 10px 0 0 / 0 stretch; }
+@media (min-width: 600px) { dialog.game { border: 9px solid transparent; border-image: none; background: var(--grain-soft), var(--paper) padding-box, var(--candy) border-box; border-radius: 4px; box-shadow: 0 30px 80px rgba(60, 0, 15, .55); } }
+.game-head { border-bottom: 2px dashed var(--pink); }
+.game-day { color: var(--bord); font-weight: 500; }
+.game-close { background: var(--bord); color: #fff; box-shadow: 0 3px 0 var(--bord-2); }
+.cw-clue { background: var(--bord); color: #fff; }
+.cw-clue b { color: var(--pink-2); }
+.cw-clue.cw-clue-won { background: var(--bord-2); color: #fff; }
+.cw-hl, .cw-active { background: var(--pink-2); }
+.cw-cur { background: var(--pink); box-shadow: inset 0 0 0 2.5px var(--bord); }
+.cw-num { color: var(--bord); }
+.wu-progress i.now { background: var(--pink); }
+.wu-btn { background: #fff; }
+.wu-btn.picked { background: var(--pink); border-color: var(--bord); color: var(--bord-2); }
+.wu-nous { background: var(--bord); color: #fff; }
+.game-zone[data-type="crossword"], .game-zone[data-type="whoOfUs"], .game-zone[data-type="puzzle"] { box-shadow: inset 0 0 0 2px var(--pink), 0 8px 20px rgba(143, 13, 34, .15); }
+.gp-print { background: linear-gradient(135deg, var(--pink), #f08aa6 55%, var(--pink)); }
+.gp-string { background: var(--bord); }
+.gp-pin { background: var(--bord-2); }
+.gp-form input:focus-visible, .btn:focus-visible { outline-color: var(--bord); }
+.sc-ticket { box-shadow: 0 0 0 2px var(--pink), 0 14px 26px rgba(0, 0, 0, .4); }
+.sc-stub { background: var(--pink-2); border-right-color: var(--bord); color: var(--bord-2); }
+.sc-note { border-top-color: var(--pink); }
+.pz-board { box-shadow: inset 0 0 0 2px var(--bord); }
+
+/* Accueil : plaque en rayures rouges et blanches */
+.gate-card { border: 9px solid transparent; border-radius: 4px; background: var(--grain-soft), var(--paper) padding-box, var(--candy) border-box; box-shadow: 0 30px 70px rgba(0, 0, 0, .55); }
+.countdown div { background: var(--bord); color: #fff; box-shadow: inset 0 0 0 2px var(--pink), 0 3px 0 var(--bord-2); }
+.countdown span { color: var(--pink-2); }
+#pw-form input { border-color: var(--bord); }
+.gate-label, #countdown-box p, #pw-form p { color: var(--bord); }
+.pw-err { color: var(--bord-2); }
+
+.caption { font-size: clamp(22px, 6.4vw, 27px); line-height: 1.5; margin-top: 4px; }
+.pc-text .day-label { margin: 8px 0 0; }
+.game-title { font-size: clamp(22px, 6.4vw, 27px); }
+.gp-q { font-size: 20px; } .cw-lists h3 { font-size: 18px; } .sc-title { font-size: clamp(20px, 5.8vw, 25px); }
+.wu-q { font-size: clamp(20px, 5.8vw, 25px); } .wu-btn { font-size: 18px; } .wu-react { font-size: 15px; }
+.gate-sign { font-size: clamp(30px, 9vw, 40px); } .gp-ok { font-size: 19px; } .gp-print figcaption { font-size: 16px; } .pz-count { font-size: 16px; }

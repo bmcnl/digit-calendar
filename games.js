@@ -292,7 +292,7 @@ window.GAMES.scratchCard = (root, cfg, done, saveKey) => {
     const r = card.getBoundingClientRect();
     cv.width = fx.width = r.width * dpr; cv.height = fx.height = r.height * dpr;
     const g = ctx.createLinearGradient(0, 0, cv.width, cv.height);
-    g.addColorStop(0, "#b8862b"); g.addColorStop(.28, "#f6de8a"); g.addColorStop(.5, "#c99a35"); g.addColorStop(.75, "#f3d77c"); g.addColorStop(1, "#a87822");
+    g.addColorStop(0, "#d4607f"); g.addColorStop(.28, "#fbd0dc"); g.addColorStop(.5, "#e07a96"); g.addColorStop(.75, "#f9c2d0"); g.addColorStop(1, "#c9506f");
     ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
     for (let i = 0; i < 420; i++) { ctx.fillStyle = `rgba(255,255,255,${Math.random() * .4})`; ctx.fillRect(Math.random() * cv.width, Math.random() * cv.height, 1.5 * dpr, 1.5 * dpr); }
     ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 2 * dpr;
@@ -300,7 +300,7 @@ window.GAMES.scratchCard = (root, cfg, done, saveKey) => {
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.font = `700 ${24 * dpr}px Figtree, sans-serif`;
     ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.fillText("Gratte ici", cv.width / 2, cv.height / 2 + 2 * dpr);
-    ctx.fillStyle = "#6b4a10"; ctx.fillText("Gratte ici", cv.width / 2, cv.height / 2);
+    ctx.fillStyle = "#8f0d22"; ctx.fillText("Gratte ici", cv.width / 2, cv.height / 2);
   }
   requestAnimationFrame(paint);
 
@@ -318,7 +318,7 @@ window.GAMES.scratchCard = (root, cfg, done, saveKey) => {
     if (flakes.length) requestAnimationFrame(flakeLoop); else loop = false;
   }
   function spawn(p) {
-    for (let i = 0; i < 3; i++) flakes.push({ x: p[0], y: p[1], vx: (Math.random() - .5) * 4 * dpr, vy: -Math.random() * 3.5 * dpr, l: 1, s: (1.5 + Math.random() * 2.5) * dpr, c: Math.random() < .5 ? "#f6de8a" : "#c99a35" });
+    for (let i = 0; i < 3; i++) flakes.push({ x: p[0], y: p[1], vx: (Math.random() - .5) * 4 * dpr, vy: -Math.random() * 3.5 * dpr, l: 1, s: (1.5 + Math.random() * 2.5) * dpr, c: Math.random() < .5 ? "#fbd0dc" : "#e07a96" });
     if (!loop) { loop = true; requestAnimationFrame(flakeLoop); }
   }
 
