@@ -244,7 +244,7 @@ window.GAMES.guessPhoto = (root, cfg, done, saveKey) => {
     } else {
       st.tries++; persist(); render();
       fb.className = "gp-feedback gp-no";
-      fb.textContent = st.tries <= hints.length ? "Pas tout à fait… la photo se précise, et voilà un indice." : "Toujours pas… la photo se précise encore !";
+      fb.textContent = st.tries <= hints.length ? "Pas tout à fait… la photo se précise, et voilà un indice." : "Pas tout à fait… la photo se précise !";
       input.value = ""; input.focus();
       form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
     }

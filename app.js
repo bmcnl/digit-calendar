@@ -38,7 +38,6 @@
     b.setAttribute("aria-label", `Porte ${d}`);
     b.innerHTML = `<span class="inside">${ICONS.heart}</span>
       <span class="leaf"><span class="num">${d}</span>${icon}</span>`;
-    if (opened.has(d)) b.classList.add("open");
     if (!unlocked(d)) b.classList.add("locked");
     if (d === todayNum && !opened.has(d)) b.classList.add("today");
     b.addEventListener("click", () => openDay(d, b));
@@ -91,15 +90,23 @@
       return;
     }
     const s = (window.SURPRISES || {})[d] || {};
-    const first = !el.classList.contains("open");
     el.classList.add("open"); el.classList.remove("today");
+    lastDoor = el;
     opened.add(d); save([...opened]); updateHint();
     const reveal = () => show(d, {
       caption: s.title || `Jour ${d}`, message: s.message, image: s.image, link: s.link,
       color: el.style.getPropertyValue("--c"),
     });
-    setTimeout(() => (s.game && window.GAMES?.[s.game.type] ? openGame(d, s.game, reveal) : reveal()), first ? 750 : 0);
+    setTimeout(() => (s.game && window.GAMES?.[s.game.type] ? openGame(d, s.game, reveal) : reveal()), 750);
   }
+
+  // En revenant à la rue, la porte se referme
+  let lastDoor = null;
+  document.querySelectorAll("#modal, #game").forEach((dlg) => dlg.addEventListener("close", () => {
+    setTimeout(() => {
+      if (lastDoor && !document.querySelector("#modal[open], #game[open]")) { lastDoor.classList.remove("open"); lastDoor = null; }
+    }, 50);
+  }));
 
   // Mini-jeux
   const game = document.getElementById("game");
