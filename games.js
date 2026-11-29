@@ -224,7 +224,7 @@ window.GAMES.guessPhoto = (root, cfg, done, saveKey) => {
   const form = root.querySelector("form"), input = root.querySelector("input");
 
   function render() {
-    const blur = st.won ? 0 : Math.max(6, 26 - st.tries * 5);
+    const blur = st.won ? 0 : Math.max(1, Math.round(28 * Math.pow(0.72, st.tries)));
     img.style.filter = `blur(${blur}px)`;
     list.innerHTML = hints.slice(0, st.tries).map((h, i) => `<li><b>Indice ${i + 1}</b> ${h}</li>`).join("");
     if (st.won) {
@@ -244,7 +244,7 @@ window.GAMES.guessPhoto = (root, cfg, done, saveKey) => {
     } else {
       st.tries++; persist(); render();
       fb.className = "gp-feedback gp-no";
-      fb.textContent = st.tries <= hints.length ? "Pas tout à fait… la photo se précise, et voilà un indice." : "Toujours pas… regarde bien les canaux !";
+      fb.textContent = st.tries <= hints.length ? "Pas tout à fait… la photo se précise, et voilà un indice." : "Toujours pas… la photo se précise encore !";
       input.value = ""; input.focus();
       form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
     }
