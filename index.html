@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendrier de l'Avent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <main class="scene">
+    <div class="house">
+      <div class="roof">
+        <div class="gable"><span class="gable-win"></span></div>
+        <div class="attic">
+          <div class="attic-slot" data-slot="24"></div>
+          <h1>Maison des surprises<small>Avent 2026</small></h1>
+          <div class="attic-slot" data-slot="22"></div>
+        </div>
+        <div class="gable-slot" data-slot="23"></div>
+      </div>
+      <div class="facade" id="facade"></div>
+    </div>
+    <div class="tree tree-l"></div>
+    <div class="tree tree-l2"></div>
+    <div class="tree tree-r"></div>
+    <div class="ground"></div>
+  </main>
+
+  <dialog id="modal">
+    <button class="close" aria-label="Fermer">×</button>
+    <p class="day-label"></p>
+    <h2></h2>
+    <img alt="" hidden>
+    <p class="msg"></p>
+    <a class="link" target="_blank" rel="noopener" hidden>Ouvrir</a>
+  </dialog>
+
+  <script src="surprises.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
