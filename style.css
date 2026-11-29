@@ -386,3 +386,6 @@ dialog.game { background: var(--grain-soft), radial-gradient(ellipse 80% 30% at 
 .hint { color: #fff4e6; }
 .sound { background: rgba(255, 244, 230, .92); color: var(--bord); border-color: var(--pink); }
 .win.locked .w-glass { filter: saturate(.8) brightness(.85); }
+
+/* Le message du haut (« Encore N fenêtres à ouvrir ») est un titre : Homemade Apple */
+.hint { font: 400 clamp(15px, 4.4vw, 19px)/1.5 var(--display); text-shadow: 0 2px 8px rgba(80, 0, 20, .6); }
