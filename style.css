@@ -446,3 +446,9 @@ dialog.game { background: var(--grain-soft), radial-gradient(ellipse 80% 30% at 
 @media (prefers-reduced-motion: reduce) { .gate-house, .gate-enter { animation: none; } }
 
 .admin-out { position: fixed; z-index: 25; left: max(10px, env(safe-area-inset-left, 0px)); top: calc(env(safe-area-inset-top, 0px) + 10px); min-height: 44px; padding: 0 12px; border-radius: 22px; border: 0; background: rgba(255, 244, 230, .92); color: var(--bord); font: 600 12px/1 var(--ui); cursor: pointer; }
+
+/* Mode admin : juste une petite icône (cadenas ouvert) à côté du bouton son */
+.admin-out { left: auto; right: calc(max(10px, env(safe-area-inset-right, 0px)) + 50px); top: calc(env(safe-area-inset-top, 0px) + 18px); width: 28px; height: 28px; min-height: 0; padding: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 244, 230, .75); color: var(--bord); opacity: .8; }
+.admin-out svg { width: 15px; height: 15px; }
+.admin-out::before { content: ""; position: absolute; inset: -9px; }
+.admin-out:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }

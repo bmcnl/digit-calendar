@@ -24,7 +24,8 @@
   const root = document.documentElement;
   if (ADMIN) {
     const a = document.createElement("button");
-    a.type = "button"; a.className = "admin-out"; a.textContent = "Mode admin : quitter";
+    a.type = "button"; a.className = "admin-out"; a.title = "Quitter le mode admin"; a.setAttribute("aria-label", "Quitter le mode admin");
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>';
     a.addEventListener("click", () => { try { localStorage.removeItem("advent-admin"); } catch {} location.reload(); });
     document.body.appendChild(a);
   }
