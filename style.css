@@ -452,3 +452,15 @@ dialog.game { background: var(--grain-soft), radial-gradient(ellipse 80% 30% at 
 .admin-out svg { width: 15px; height: 15px; }
 .admin-out::before { content: ""; position: absolute; inset: -9px; }
 .admin-out:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* Code d'entrée discret : un petit champ translucide et une flèche, plus de grande carte */
+.gate #pw-form.gate-card { width: auto; padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.code-row { display: flex; align-items: center; gap: 8px; }
+.gate #pw-form input { width: 150px; min-height: 44px; margin: 0; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255, 244, 230, .55); background: rgba(255, 244, 230, .14); color: #fff4e6; font-size: 16px; letter-spacing: .12em; text-align: center; }
+.gate #pw-form input::placeholder { color: rgba(255, 244, 230, .65); letter-spacing: 0; }
+.gate #pw-form input:focus-visible { outline: 2px solid #fff4e6; outline-offset: 2px; background: rgba(255, 244, 230, .22); }
+.code-go { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 244, 230, .9); color: var(--bord); display: grid; place-items: center; cursor: pointer; }
+.code-go svg { width: 20px; height: 20px; }
+.code-go:focus-visible { outline: 2px solid #fff4e6; outline-offset: 2px; }
+.gate .pw-err { margin: 8px 0 0 !important; font-size: 13px; color: #ffe3ea !important; }

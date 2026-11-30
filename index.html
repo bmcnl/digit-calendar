@@ -45,9 +45,8 @@
       </div>
       <button class="btn btn-primary gate-enter" id="gate-enter" type="button" hidden>Entrer dans la maison</button>
       <form id="pw-form" class="gate-card" hidden>
-        <label class="gate-label" for="pw">Le code d'entrée</label>
-        <input id="pw" type="password" autocomplete="current-password" placeholder="Ton code">
-        <button class="btn btn-primary" type="submit">Pousser la porte</button>
+        <label class="gate-label sr" for="pw">Code d'entrée</label>
+        <div class="code-row"><input id="pw" type="password" autocomplete="current-password" placeholder="Code" aria-label="Code d'entrée"><button class="code-go" type="submit" aria-label="Entrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         <p class="pw-err" hidden>Ce n'est pas le bon code. Réessaie.</p>
       </form>
     </div>
