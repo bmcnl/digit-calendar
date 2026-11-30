@@ -1,6 +1,7 @@
 (() => {
   // #test dans l'URL, ou UNLOCK_ALL = true dans surprises.js : toutes les fenêtres sont ouvrables.
-  const TEST = new URLSearchParams(location.search).has("test") || location.hash === "#test" || window.UNLOCK_ALL === true;
+  const ADMIN = (() => { try { return localStorage.getItem("advent-admin") === "1"; } catch { return false; } })();
+  const TEST = new URLSearchParams(location.search).has("test") || location.hash === "#test" || window.UNLOCK_ALL === true || ADMIN;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const now = new Date();
   const isDecember = now.getMonth() === 11;
@@ -21,6 +22,12 @@
   const hasGame = (d) => { const g = surprise(d).game; return !!(g && window.GAMES?.[g.type]); };
   const REPLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
   const root = document.documentElement;
+  if (ADMIN) {
+    const a = document.createElement("button");
+    a.type = "button"; a.className = "admin-out"; a.textContent = "Mode admin : quitter";
+    a.addEventListener("click", () => { try { localStorage.removeItem("advent-admin"); } catch {} location.reload(); });
+    document.body.appendChild(a);
+  }
 
   // ---------- Le tintement (synthétisé, aucun fichier son) ----------
   let audio = null, soundOn = store.get("advent-sound") !== "off";

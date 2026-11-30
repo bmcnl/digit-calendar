@@ -2,6 +2,9 @@
 // Pour le générer : https://emn178.github.io/online-tools/sha256.html
 window.PASSWORD_SHA256 = "e3ec711b236d119920e4639aa8edda73efb20892e3c80bc85a37feaf5b56ac47";
 
+// 🛠️ Mode admin : empreinte SHA-256 du code qui débloque tout (taper le code dans le champ du code d'entrée).
+window.ADMIN_SHA256 = "9a45271efef868a31ebbd528c407c678c33d8982871d92da3a766c1283c12f69";
+
 // ⏳ Compte à rebours avant le 1er décembre 8h : mets true avant la mise en ligne (actif).
 window.COUNTDOWN = true;
 

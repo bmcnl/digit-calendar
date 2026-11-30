@@ -1,5 +1,6 @@
 (() => {
-  const TEST = new URLSearchParams(location.search).has("test") || location.hash === "#test" || !window.COUNTDOWN;
+  const adminOn = () => { try { return localStorage.getItem("advent-admin") === "1"; } catch { return false; } };
+  const TEST = new URLSearchParams(location.search).has("test") || location.hash === "#test" || !window.COUNTDOWN || adminOn();
   const H = window.OPEN_HOUR ?? 8;
   const now = new Date();
   // Prochain 1er décembre à 8h (ou celui de cette année si on est déjà en décembre)
@@ -21,6 +22,11 @@
   };
 
   let ok = false; try { ok = localStorage.getItem(KEY) === window.PASSWORD_SHA256; } catch {}
+  // Accès discret au champ du code, même pendant le compte à rebours : 5 appuis sur le titre, ou #admin dans l'adresse.
+  const showForm = () => { btn.hidden = true; form.hidden = false; document.getElementById("pw").focus({ preventScroll: true }); };
+  let taps = 0, tapT;
+  gate.querySelector(".gate-title").addEventListener("click", () => { taps++; clearTimeout(tapT); tapT = setTimeout(() => { taps = 0; }, 3000); if (taps >= 5) showForm(); });
+  if (location.hash === "#admin") showForm();
   // Une fois le code donné sur cet appareil, « Entrer » ouvre directement ; sinon il montre le champ du code.
   btn.addEventListener("click", () => {
     if (ok) return enter();
@@ -50,6 +56,10 @@
     if (!document.getElementById("pw").value.trim()) { err.textContent = "Il te faut le code, Bibiche."; err.hidden = false; return; }
     err.textContent = "Ce n'est pas le bon code. Réessaie.";
     const h = await sha256(document.getElementById("pw").value.trim());
+    if (window.ADMIN_SHA256 && h === window.ADMIN_SHA256) {
+      try { localStorage.setItem(KEY, window.PASSWORD_SHA256); localStorage.setItem("advent-admin", "1"); } catch {}
+      return enter();
+    }
     if (h === window.PASSWORD_SHA256) {
       try { localStorage.setItem(KEY, h); } catch {}
       enter();
