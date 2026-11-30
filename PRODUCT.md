@@ -20,8 +20,8 @@ Fait à la main par quelqu'un qui la connaît : chaque case mêle une scène de 
 
 ## Operating Context
 
-- Accès protégé par mot de passe, précédé d'un compte à rebours jusqu'au 1er décembre 8h (heure locale).
-- Une case se débloque chaque jour à 8h, automatiquement selon la date ; les cases futures restent visibles mais fermées.
+- Accès protégé par mot de passe, précédé d'un compte à rebours jusqu'au 1er décembre à minuit (heure locale).
+- Une case se débloque chaque jour à minuit, automatiquement selon la date ; les cases futures restent visibles mais fermées.
 - Consultée surtout sur téléphone, à la verticale ; ouverte une fois par jour, souvent brièvement.
 - Planning : façade et cases 1 à 7 prêtes avant le 1er décembre ; cases 8 à 24 livrées au fil de l'eau, chacune avant son jour.
 - Site statique (HTML, CSS, JavaScript sans framework). Aperçu actuel publié en Artifact claude.ai ; hébergement final à décider (GitHub Pages ou équivalent).
