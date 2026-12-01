@@ -22,6 +22,17 @@
   const hasGame = (d) => { const g = surprise(d).game; return !!(g && window.GAMES?.[g.type]); };
   const REPLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
   const root = document.documentElement;
+  // Bouton de déconnexion : oublie le code sur cet appareil (la progression est conservée). Deux appuis pour éviter un faux geste.
+  const out = document.createElement("button");
+  out.type = "button"; out.className = "logout"; out.setAttribute("aria-label", "Se déconnecter");
+  out.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M19 12H9"/></svg><span>Se déconnecter ?</span>';
+  let armed = 0;
+  out.addEventListener("click", () => {
+    if (!armed) { out.classList.add("armed"); armed = setTimeout(() => { armed = 0; out.classList.remove("armed"); }, 3500); return; }
+    try { localStorage.removeItem("advent-unlocked"); localStorage.removeItem("advent-admin"); } catch {}
+    location.reload();
+  });
+  document.body.appendChild(out);
   if (ADMIN) {
     const a = document.createElement("button");
     a.type = "button"; a.className = "admin-out"; a.title = "Quitter le mode admin"; a.setAttribute("aria-label", "Quitter le mode admin");
