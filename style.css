@@ -484,10 +484,29 @@ dialog.game { background: var(--grain-soft), radial-gradient(ellipse 80% 30% at 
 
 /* Sur ordinateur : l'immeuble en grand à gauche, l'invitation à droite */
 @media (min-width: 900px) and (min-height: 560px) {
-  .gate-hero { width: min(100%, 1040px); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(40px, 6vw, 96px); align-items: center; text-align: left; justify-items: start; }
+  .gate-hero { width: min(100%, 1040px); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(40px, 6vw, 96px); align-items: center; text-align: center; justify-items: center; }
   .gate-house { grid-row: 1 / span 6; width: min(52vw, calc(86dvh * .625), 560px); }
   .gate-title { font-size: clamp(30px, 3.2vw, 44px); margin: 0; }
   .gate .gate-to { max-width: 36ch; font-size: 18px; }
   .gate-enter { width: 340px; }
   .gate .countdown { margin: 0; }
 }
+
+/* Zoom plus fluide : l'immeuble est une couche à part (pas de re-dessin du SVG à chaque image), sans ombre filtrée ni neige pendant l'animation */
+.gate-house { will-change: transform, opacity; transform: translateZ(0); backface-visibility: hidden; }
+.gate.zoom .gate-house { filter: none; transition: transform 1.25s cubic-bezier(.45, 0, .2, 1), opacity .4s ease-in .85s; }
+.gate.zoom ~ #snow { opacity: 0; transition: opacity .3s; }
+body:has(#gate:not([hidden])) .logout, body:has(#gate:not([hidden])) .admin-out { display: none; }
+/* Les lumières qui scintillent forçaient le filtre « pinceau » à se recalculer à chaque image : figées sur l'accueil */
+.gate-house .tl { animation: none; }
+/* Fluidité : plus de fusion (mix-blend-mode) plein écran, ni d'ombre animée sur le bouton (halo en simple opacité) */
+body::after { mix-blend-mode: normal; opacity: .1; }
+.wall::after { mix-blend-mode: normal; opacity: .1; }
+.gate-enter { animation: none; position: relative; }
+.gate-enter::after { content: ""; position: absolute; inset: -6px; border-radius: inherit; box-shadow: 0 0 0 4px rgba(255, 244, 230, .45); opacity: 0; animation: ring 2.4s ease-in-out infinite; pointer-events: none; }
+@keyframes ring { 50% { opacity: 1; } }
+.gate.zoom .gate-enter::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .gate-enter::after { animation: none; } }
+
+@media (min-width: 900px) and (min-height: 560px) { .gate .gate-to { margin-left: auto; margin-right: auto; } .code-row { justify-content: center; } .gate .pw-err { text-align: center; } }
+.code-row { justify-content: center; }
