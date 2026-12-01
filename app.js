@@ -15,6 +15,14 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
     del(k) { try { localStorage.removeItem(k); } catch {} },
   };
+  // Remise à zéro de la progression quand RESET_VERSION change (surprises.js)
+  try {
+    const rv = String(window.RESET_VERSION || "");
+    if (localStorage.getItem("advent-reset") !== rv) {
+      Object.keys(localStorage).filter((k) => /^advent-(seen|done|game)-/.test(k)).forEach((k) => localStorage.removeItem(k));
+      localStorage.setItem("advent-reset", rv);
+    }
+  } catch {}
   const gameKey = (d) => `advent-game-${d}`;
   const doneKey = (d) => `advent-done-${d}`;
   const seenKey = (d) => `advent-seen-${d}`;

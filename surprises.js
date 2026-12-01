@@ -5,6 +5,10 @@ window.PASSWORD_SHA256 = "91756a3371ed9323cfcc9a538ad74049cee0a37653444b65c75728
 // 🛠️ Mode admin : empreinte SHA-256 du code qui débloque tout (taper le code dans le champ du code d'entrée).
 window.ADMIN_SHA256 = "9a45271efef868a31ebbd528c407c678c33d8982871d92da3a766c1283c12f69";
 
+// ♻️ Remise à zéro : change cette valeur (n'importe quel texte) pour effacer la progression (fenêtres ouvertes, jeux terminés)
+// sur tous les appareils, à leur prochaine visite. Les codes d'entrée ne sont pas touchés.
+window.RESET_VERSION = "2026-12-01-a";
+
 // ⏳ Compte à rebours avant le 1er décembre 8h : mets true avant la mise en ligne (actif).
 window.COUNTDOWN = true;
 
