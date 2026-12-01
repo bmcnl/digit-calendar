@@ -14,11 +14,25 @@
   const house = gate.querySelector(".gate-house");
   if (window.SHOP_SVG) house.innerHTML = window.SHOP_SVG();
   const btn = document.getElementById("gate-enter");
-  const enter = () => {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let entering = false;
+  const reveal = () => {
     house.innerHTML = ""; // évite deux jeux d'identifiants SVG identiques
     gate.hidden = true;
-    document.getElementById("scene").hidden = false;
+    const scene = document.getElementById("scene");
+    scene.hidden = false; scene.classList.add("enter");
     const s = document.createElement("script"); s.src = "app.js"; document.body.appendChild(s);
+  };
+  // On entre en zoomant sur l'immeuble, puis la façade apparaît.
+  const enter = () => {
+    if (entering) return; entering = true;
+    if (reduced) return reveal();
+    // Le zoom ramène aussi l'immeuble au centre de l'écran (utile sur ordinateur, où il est à gauche)
+    const r = house.getBoundingClientRect();
+    house.style.setProperty("--dx", `${Math.round(innerWidth / 2 - (r.left + r.width / 2))}px`);
+    house.style.setProperty("--dy", `${Math.round(innerHeight / 2 - (r.top + r.height * .46))}px`);
+    void gate.offsetWidth; gate.classList.add("zoom");
+    setTimeout(reveal, 1050);
   };
 
   let ok = false; try { ok = localStorage.getItem(KEY) === window.PASSWORD_SHA256; } catch {}
