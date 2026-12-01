@@ -1,6 +1,6 @@
 // 🔑 Mot de passe : empreinte SHA-256 du mot de passe (le mot de passe lui-même n'apparaît pas).
 // Pour le générer : https://emn178.github.io/online-tools/sha256.html
-window.PASSWORD_SHA256 = "e3ec711b236d119920e4639aa8edda73efb20892e3c80bc85a37feaf5b56ac47";
+window.PASSWORD_SHA256 = "91756a3371ed9323cfcc9a538ad74049cee0a37653444b65c757288adda74f1d";
 
 // 🛠️ Mode admin : empreinte SHA-256 du code qui débloque tout (taper le code dans le champ du code d'entrée).
 window.ADMIN_SHA256 = "9a45271efef868a31ebbd528c407c678c33d8982871d92da3a766c1283c12f69";
